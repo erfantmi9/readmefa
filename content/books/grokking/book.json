@@ -1,0 +1,35 @@
+{
+  "slug": "grokking",
+  "title": "Grokking Algorithms",
+  "subtitle": "Second Edition",
+  "titleFa": "الگوریتم‌ها به زبان ساده",
+  "author": "Aditya Y. Bhargava",
+  "authorFa": "آدیتیا بهارگاوا",
+  "year": 2024,
+  "edition": "ویرایش دوم",
+  "color": "#475569",
+  "icon": "🐰",
+  "tagline": "الگوریتم‌های پایه با تصویر و مثال: از جست‌وجوی دودویی تا برنامه‌نویسی پویا و k-نزدیک‌ترین همسایه",
+  "description": "مصورترین مقدمه بر الگوریتم‌ها: Big O، مرتب‌سازی، بازگشت، quicksort، جدول هش، جست‌وجوی سطح اول، درخت‌ها و درخت‌های متوازن، دایکسترا، الگوریتم‌های حریصانه، برنامه‌نویسی پویا و KNN. هر فصل با دموی تعاملی همان الگوریتم.",
+  "level": "مقدماتی",
+  "parts": [
+    { "titleFa": "بخش اول: پایه‌ها", "chapters": [1, 2, 3, 4, 5] },
+    { "titleFa": "بخش دوم: گراف و درخت", "chapters": [6, 7, 8, 9] },
+    { "titleFa": "بخش سوم: تکنیک‌های حل مسئله", "chapters": [10, 11, 12, 13] }
+  ],
+  "chapters": [
+    { "n": 1, "file": "ch01", "title": "Introduction to Algorithms", "titleFa": "مقدمه‌ای بر الگوریتم‌ها", "summary": "جست‌وجوی دودویی و نماد Big O؛ چرا رشد زمان اجرا مهم‌تر از ثانیه‌هاست.", "minutes": 12 },
+    { "n": 2, "file": "ch02", "title": "Selection Sort", "titleFa": "مرتب‌سازی انتخابی", "summary": "حافظه چطور کار می‌کند، آرایه در برابر لیست پیوندی، و مرتب‌سازی انتخابی.", "minutes": 11 },
+    { "n": 3, "file": "ch03", "title": "Recursion", "titleFa": "بازگشت", "summary": "حالت پایه و حالت بازگشتی، و پشته‌ی فراخوانی.", "minutes": 10 },
+    { "n": 4, "file": "ch04", "title": "Quicksort", "titleFa": "مرتب‌سازی سریع (Quicksort)", "summary": "تقسیم و حل، اثبات استقرایی، quicksort و حالت میانگین در برابر بدترین حالت.", "minutes": 13 },
+    { "n": 5, "file": "ch05", "title": "Hash Tables", "titleFa": "جدول هش", "summary": "تابع هش، کاربردها، برخورد (collision)، ضریب بار و کارایی.", "minutes": 13 },
+    { "n": 6, "file": "ch06", "title": "Breadth-First Search", "titleFa": "جست‌وجوی سطح اول (BFS)", "summary": "گراف، کوتاه‌ترین مسیر با صف، و مرتب‌سازی توپولوژیک.", "minutes": 13 },
+    { "n": 7, "file": "ch07", "title": "Trees", "titleFa": "درخت‌ها", "summary": "درخت فایل، جست‌وجوی عمق اول، درخت دودویی و کدگذاری هافمن.", "minutes": 12 },
+    { "n": 8, "file": "ch08", "title": "Balanced Trees", "titleFa": "درخت‌های متوازن", "summary": "درخت جست‌وجوی دودویی، درخت AVL و چرخش‌ها، و B-tree.", "minutes": 13 },
+    { "n": 9, "file": "ch09", "title": "Dijkstra's Algorithm", "titleFa": "الگوریتم دایکسترا", "summary": "گراف وزن‌دار، کوتاه‌ترین مسیر با یال‌های وزن‌دار و محدودیت یال منفی.", "minutes": 14 },
+    { "n": 10, "file": "ch10", "title": "Greedy Algorithms", "titleFa": "الگوریتم‌های حریصانه", "summary": "زمان‌بندی کلاس، مسئله‌ی کوله‌پشتی، پوشش مجموعه و الگوریتم‌های تقریبی.", "minutes": 11 },
+    { "n": 11, "file": "ch11", "title": "Dynamic Programming", "titleFa": "برنامه‌نویسی پویا", "summary": "کوله‌پشتی با جدول، طولانی‌ترین زیررشته و زیردنباله‌ی مشترک.", "minutes": 15 },
+    { "n": 12, "file": "ch12", "title": "k-Nearest Neighbors", "titleFa": "k-نزدیک‌ترین همسایه (KNN)", "summary": "طبقه‌بندی و رگرسیون با KNN، انتخاب ویژگی، و مقدمه‌ای بر یادگیری ماشین.", "minutes": 11 },
+    { "n": 13, "file": "ch13", "title": "Where to Go Next", "titleFa": "قدم بعدی کجاست؟", "summary": "اندیس معکوس، تبدیل فوریه، الگوریتم‌های موازی، MapReduce، فیلتر بلوم، HyperLogLog، هش‌ها و رمزنگاری.", "minutes": 12 }
+  ]
+}

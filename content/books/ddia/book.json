@@ -1,0 +1,37 @@
+{
+  "slug": "ddia",
+  "title": "Designing Data-Intensive Applications",
+  "subtitle": "The Big Ideas Behind Reliable, Scalable, and Maintainable Systems",
+  "titleFa": "طراحی برنامه‌های داده‌محور",
+  "author": "Martin Kleppmann & Chris Riccomini",
+  "authorFa": "مارتین کلپمن و کریس ریکومینی",
+  "year": 2025,
+  "edition": "ویرایش دوم",
+  "color": "#0284c7",
+  "icon": "🗄️",
+  "tagline": "ایده‌های بزرگ پشت سیستم‌هایی که با داده‌ی زیاد، قابل‌اعتماد و مقیاس‌پذیر می‌مانند",
+  "description": "این کتاب نشان می‌دهد دیتابیس‌ها، صف‌ها و سیستم‌های توزیع‌شده از درون چطور کار می‌کنند و هر انتخاب معماری چه بده‌بستانی دارد. هدفش این است که بتوانی برای هر مسئله ابزار درست را انتخاب کنی، نه این‌که یک تکنولوژی خاص یاد بگیری.",
+  "level": "پیشرفته",
+  "parts": [
+    { "titleFa": "بخش اول: پایه‌های سیستم‌های داده", "chapters": [1, 2, 3, 4, 5] },
+    { "titleFa": "بخش دوم: داده‌ی توزیع‌شده", "chapters": [6, 7, 8, 9, 10] },
+    { "titleFa": "بخش سوم: داده‌ی مشتق‌شده", "chapters": [11, 12, 13] },
+    { "titleFa": "بخش چهارم: اخلاق", "chapters": [14] }
+  ],
+  "chapters": [
+    { "n": 1, "file": "ch01", "title": "Trade-Offs in Data Systems Architecture", "titleFa": "بده‌بستان‌ها در معماری سیستم‌های داده", "summary": "OLTP در برابر OLAP، ابر در برابر سرور خودی، سیستم توزیع‌شده در برابر تک‌ماشین، و چرا هیچ انتخابی بی‌هزینه نیست.", "minutes": 14 },
+    { "n": 2, "file": "ch02", "title": "Defining Nonfunctional Requirements", "titleFa": "تعریف نیازمندی‌های غیرعملکردی", "summary": "کارایی، پرسنتایل‌ها، قابلیت اطمینان، مقیاس‌پذیری و نگهداشت‌پذیری را چطور دقیق تعریف و اندازه بگیریم.", "minutes": 15 },
+    { "n": 3, "file": "ch03", "title": "Data Models and Query Languages", "titleFa": "مدل‌های داده و زبان‌های پرس‌وجو", "summary": "مدل رابطه‌ای، سندی، گرافی، رویدادمحور و دیتافریم؛ هر کدام کجا می‌درخشد.", "minutes": 18 },
+    { "n": 4, "file": "ch04", "title": "Storage and Retrieval", "titleFa": "ذخیره‌سازی و بازیابی", "summary": "LSM-Tree و B-Tree، ایندکس‌ها، ذخیره‌سازی ستونی و ایندکس‌های چندبعدی و برداری.", "minutes": 18 },
+    { "n": 5, "file": "ch05", "title": "Encoding and Evolution", "titleFa": "کدگذاری و تکامل داده", "summary": "JSON، Protocol Buffers و Avro، سازگاری رو به جلو و رو به عقب، و جریان داده بین سرویس‌ها.", "minutes": 15 },
+    { "n": 6, "file": "ch06", "title": "Replication", "titleFa": "تکثیر (Replication)", "summary": "تک‌رهبر، چندرهبر و بی‌رهبر؛ تأخیر تکثیر، failover و حل تعارض.", "minutes": 20 },
+    { "n": 7, "file": "ch07", "title": "Sharding", "titleFa": "شاردینگ (تقسیم داده)", "summary": "تقسیم بر اساس کلید یا هش، hot spot، rebalancing و مسیریابی درخواست‌ها.", "minutes": 14 },
+    { "n": 8, "file": "ch08", "title": "Transactions", "titleFa": "تراکنش‌ها", "summary": "ACID به زبان ساده، سطوح ایزولیشن، lost update، write skew و تراکنش توزیع‌شده.", "minutes": 22 },
+    { "n": 9, "file": "ch09", "title": "The Trouble with Distributed Systems", "titleFa": "دردسرهای سیستم‌های توزیع‌شده", "summary": "شبکه‌ی غیرقابل‌اعتماد، ساعت‌های ناهمگام، توقف پروسس‌ها و این‌که حقیقت را چه کسی تعیین می‌کند.", "minutes": 20 },
+    { "n": 10, "file": "ch10", "title": "Consistency and Consensus", "titleFa": "سازگاری و اجماع", "summary": "Linearizability، ترتیب‌دهی، شناسه‌ها و ساعت‌های منطقی، و الگوریتم‌های اجماع مثل Raft.", "minutes": 22 },
+    { "n": 11, "file": "ch11", "title": "Batch Processing", "titleFa": "پردازش دسته‌ای", "summary": "از ابزارهای یونیکس تا MapReduce و Spark؛ join، گروه‌بندی و خروجی‌های دسته‌ای.", "minutes": 16 },
+    { "n": 12, "file": "ch12", "title": "Stream Processing", "titleFa": "پردازش جریانی", "summary": "Message broker و لاگ، Change Data Capture، Event Sourcing، پنجره‌های زمانی و تحمل خطا.", "minutes": 18 },
+    { "n": 13, "file": "ch13", "title": "A Philosophy of Streaming Systems", "titleFa": "فلسفه‌ی سیستم‌های جریانی", "summary": "سیستم به‌عنوان مجموعه‌ای از داده‌ی مشتق‌شده؛ باز کردن دیتابیس و درستی end-to-end.", "minutes": 16 },
+    { "n": 14, "file": "ch14", "title": "Doing the Right Thing", "titleFa": "کار درست را انجام دادن", "summary": "اخلاق داده: الگوریتم‌های پیش‌بین، سوگیری، حریم خصوصی و نظارت.", "minutes": 10 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "ai-engineering",
+  "title": "AI Engineering",
+  "subtitle": "Building Applications with Foundation Models",
+  "titleFa": "مهندسی هوش مصنوعی",
+  "author": "Chip Huyen",
+  "authorFa": "چیپ هویِن",
+  "year": 2025,
+  "edition": "",
+  "color": "#b45309",
+  "icon": "🦉",
+  "tagline": "ساختن محصول واقعی روی مدل‌های پایه: ارزیابی، پرامپت، RAG، ایجنت، فاین‌تیون و بهینه‌سازی",
+  "description": "راهنمای جامع ساختن اپلیکیشن روی مدل‌های پایه (LLMها): این مدل‌ها چطور کار می‌کنند، چطور ارزیابی‌شان کنیم، پرامپت‌نویسی، RAG و ایجنت‌ها، فاین‌تیون، مهندسی داده، بهینه‌سازی inference و معماری کامل یک محصول AI همراه با بازخورد کاربر.",
+  "level": "متوسط تا پیشرفته",
+  "parts": [
+    { "titleFa": "بخش اول: مدل‌های پایه", "chapters": [1, 2] },
+    { "titleFa": "بخش دوم: ارزیابی", "chapters": [3, 4] },
+    { "titleFa": "بخش سوم: تطبیق مدل با مسئله", "chapters": [5, 6, 7, 8] },
+    { "titleFa": "بخش چهارم: پروداکشن", "chapters": [9, 10] }
+  ],
+  "chapters": [
+    { "n": 1, "file": "ch01", "title": "Introduction to Building AI Applications with Foundation Models", "titleFa": "مقدمه: ساختن اپلیکیشن با مدل‌های پایه", "summary": "چرا مهندسی AI متولد شد، کاربردهای اصلی، برنامه‌ریزی محصول AI و تفاوت پشته‌ی AI Engineering با ML Engineering.", "minutes": 18 },
+    { "n": 2, "file": "ch02", "title": "Understanding Foundation Models", "titleFa": "شناخت مدل‌های پایه", "summary": "داده‌ی آموزش، معماری ترنسفورمر، اندازه‌ی مدل، post-training و سمپلینگ؛ و ریشه‌ی توهم و ناسازگاری.", "minutes": 22 },
+    { "n": 3, "file": "ch03", "title": "Evaluation Methodology", "titleFa": "روش‌شناسی ارزیابی", "summary": "چرا ارزیابی مدل‌های پایه سخت است؛ perplexity، ارزیابی دقیق، شباهت معنایی و AI به‌عنوان داور.", "minutes": 18 },
+    { "n": 4, "file": "ch04", "title": "Evaluate AI Systems", "titleFa": "ارزیابی سیستم‌های AI", "summary": "معیارهای ارزیابی، انتخاب مدل، بنچمارک‌های عمومی و ساختن پایپ‌لاین ارزیابی اختصاصی.", "minutes": 18 },
+    { "n": 5, "file": "ch05", "title": "Prompt Engineering", "titleFa": "مهندسی پرامپت", "summary": "پرامپت سیستمی، in-context learning، بهترین روش‌ها، و حمله‌های prompt injection و دفاع در برابرشان.", "minutes": 16 },
+    { "n": 6, "file": "ch06", "title": "RAG and Agents", "titleFa": "RAG و ایجنت‌ها", "summary": "بازیابی مبتنی بر کلمه و embedding، بهینه‌سازی retrieval، ابزارها، برنامه‌ریزی، حافظه و خطاهای ایجنت.", "minutes": 22 },
+    { "n": 7, "file": "ch07", "title": "Finetuning", "titleFa": "فاین‌تیون", "summary": "کی فاین‌تیون کنیم و کی RAG، گلوگاه حافظه، PEFT و LoRA، ادغام مدل‌ها و تنظیم‌های عملی.", "minutes": 20 },
+    { "n": 8, "file": "ch08", "title": "Dataset Engineering", "titleFa": "مهندسی داده‌ی آموزش", "summary": "کیفیت، پوشش و کمیت داده؛ برچسب‌گذاری، تولید داده‌ی مصنوعی و پردازش داده.", "minutes": 16 },
+    { "n": 9, "file": "ch09", "title": "Inference Optimization", "titleFa": "بهینه‌سازی استنتاج (Inference)", "summary": "گلوگاه‌ها و سنجه‌ها (TTFT، TPOT)، کوانتیزه‌سازی، KV cache، batching و موازی‌سازی.", "minutes": 18 },
+    { "n": 10, "file": "ch10", "title": "AI Engineering Architecture and User Feedback", "titleFa": "معماری مهندسی AI و بازخورد کاربر", "summary": "ساختن گام‌به‌گام معماری: context، guardrail، روتر، کش، ایجنت، مانیتورینگ؛ و طراحی جمع‌آوری بازخورد.", "minutes": 16 }
+  ]
+}

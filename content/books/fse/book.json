@@ -1,0 +1,37 @@
+{
+  "slug": "fse",
+  "title": "Fundamentals of Software Engineering",
+  "subtitle": "From Coder to Engineer",
+  "titleFa": "مبانی مهندسی نرم‌افزار",
+  "author": "Nathaniel Schutta & Dan Vega",
+  "authorFa": "نیتن‌ئیل شاتا و دن وگا",
+  "year": 2025,
+  "edition": "",
+  "color": "#059669",
+  "icon": "🛠️",
+  "tagline": "از کدنویس به مهندس: مهارت‌هایی که دانشگاه و بوت‌کمپ معمولاً یاد نمی‌دهند",
+  "description": "یک نقشه‌ی کامل از کار واقعی مهندس نرم‌افزار: خواندن و نوشتن کد، مدل‌سازی، تست، کار با سیستم‌های ناآشنا، رابط کاربری، داده، معماری، رساندن به پروداکشن، و مهارت‌های نرم و مدیریت مسیر شغلی.",
+  "level": "مقدماتی تا متوسط",
+  "parts": [
+    { "titleFa": "بخش اول: مهارت‌های پایه‌ی کد", "chapters": [1, 2, 3, 4, 5, 6] },
+    { "titleFa": "بخش دوم: ساختن سیستم", "chapters": [7, 8, 9, 10] },
+    { "titleFa": "بخش سوم: رشد مهندس", "chapters": [11, 12, 13, 14, 15] }
+  ],
+  "chapters": [
+    { "n": 1, "file": "ch01", "title": "Programmer to Engineer", "titleFa": "از برنامه‌نویس تا مهندس", "summary": "مهندسی نرم‌افزار یعنی چه و چه چیزی یک کدنویس را مهندس می‌کند.", "minutes": 10 },
+    { "n": 2, "file": "ch02", "title": "Reading Code", "titleFa": "خواندن کد", "summary": "مهارتی که بیشتر از نوشتن استفاده می‌شود؛ روش‌ها و ابزارهای خواندن کد دیگران.", "minutes": 13 },
+    { "n": 3, "file": "ch03", "title": "Writing Code", "titleFa": "نوشتن کد", "summary": "کد خوانا، نام‌گذاری، سادگی، کامنت و ریفکتورینگ.", "minutes": 13 },
+    { "n": 4, "file": "ch04", "title": "Modeling", "titleFa": "مدل‌سازی", "summary": "دیاگرام‌ها، UML، C4 و این‌که مدل‌سازی کجا به فکر کردن کمک می‌کند.", "minutes": 12 },
+    { "n": 5, "file": "ch05", "title": "Automated Testing", "titleFa": "تست خودکار", "summary": "هرم تست، unit و integration و end-to-end، TDD و تست خوب چه ویژگی‌هایی دارد.", "minutes": 14 },
+    { "n": 6, "file": "ch06", "title": "Exploring and Modifying Unfamiliar Systems", "titleFa": "کشف و تغییر سیستم‌های ناآشنا", "summary": "چطور وارد یک کدبیس بزرگ و قدیمی شویم و با اطمینان تغییرش دهیم.", "minutes": 15 },
+    { "n": 7, "file": "ch07", "title": "User Interface Design", "titleFa": "طراحی رابط کاربری", "summary": "اصول طراحی، دسترس‌پذیری، تجربه‌ی کاربری و تست با کاربر.", "minutes": 14 },
+    { "n": 8, "file": "ch08", "title": "Working with Data", "titleFa": "کار با داده", "summary": "مدل‌سازی داده، SQL و NoSQL، نرمال‌سازی، ایندکس، و الگوهای دسترسی به داده.", "minutes": 18 },
+    { "n": 9, "file": "ch09", "title": "Software Architecture", "titleFa": "معماری نرم‌افزار", "summary": "ویژگی‌های کیفی، سبک‌های معماری، ADR و تفکر معمارانه.", "minutes": 13 },
+    { "n": 10, "file": "ch10", "title": "To Production", "titleFa": "تا پروداکشن", "summary": "بیلد، CI/CD، کانتینر، استقرار، لاگ و مانیتورینگ.", "minutes": 18 },
+    { "n": 11, "file": "ch11", "title": "Powering Up Your Productivity", "titleFa": "افزایش بهره‌وری", "summary": "تسلط بر ابزارها، IDE، خط فرمان، اتوماسیون و مدیریت تمرکز.", "minutes": 10 },
+    { "n": 12, "file": "ch12", "title": "Learning to Learn", "titleFa": "یاد گرفتنِ یاد گرفتن", "summary": "چطور تکنولوژی جدید را سریع و عمیق یاد بگیریم و به‌روز بمانیم.", "minutes": 11 },
+    { "n": 13, "file": "ch13", "title": "Mastering Soft Skills in the Tech World", "titleFa": "تسلط بر مهارت‌های نرم", "summary": "ارتباط، نوشتن، ارائه، بازخورد و کار تیمی.", "minutes": 11 },
+    { "n": 14, "file": "ch14", "title": "Career Management", "titleFa": "مدیریت مسیر شغلی", "summary": "سطوح شغلی، مسیر فنی در برابر مدیریتی، مصاحبه، منتور و برند شخصی.", "minutes": 14 },
+    { "n": 15, "file": "ch15", "title": "The AI-Powered Software Engineer", "titleFa": "مهندس نرم‌افزار در عصر هوش مصنوعی", "summary": "استفاده‌ی درست از ابزارهای AI در چرخه‌ی توسعه و مهارت‌هایی که مهم‌تر می‌شوند.", "minutes": 12 }
+  ]
+}

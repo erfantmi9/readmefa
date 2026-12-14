@@ -1,0 +1,33 @@
+{
+  "slug": "vibe-coding",
+  "title": "Beyond Vibe Coding",
+  "subtitle": "From Coder to AI-Era Developer",
+  "titleFa": "فراتر از وایب کدینگ",
+  "author": "Addy Osmani",
+  "authorFa": "ادی اسمانی",
+  "year": 2025,
+  "edition": "",
+  "color": "#ea580c",
+  "icon": "🤖",
+  "tagline": "چطور از هوش مصنوعی برای ساختن نرم‌افزار واقعی و قابل‌اعتماد استفاده کنیم، نه فقط دمو",
+  "description": "این کتاب درباره‌ی برنامه‌نویسی در دوران دستیارهای هوش مصنوعی است: پرامپت خوب، مشکل ۷۰ درصد، بازبینی کد تولیدشده، امنیت، اخلاق و ایجنت‌های خودکار. پیامش این است که AI سرعت می‌دهد ولی مسئولیت کیفیت هنوز با مهندس است.",
+  "level": "متوسط",
+  "parts": [
+    { "titleFa": "بخش اول: پایه‌ها", "chapters": [1, 2] },
+    { "titleFa": "بخش دوم: کدنویسی با AI در عمل", "chapters": [3, 4, 5, 6, 7] },
+    { "titleFa": "بخش سوم: اعتماد و خودمختاری", "chapters": [8, 9, 10, 11] }
+  ],
+  "chapters": [
+    { "n": 1, "file": "ch01", "title": "Introduction: What Is Vibe Coding?", "titleFa": "مقدمه: وایب کدینگ چیست؟", "summary": "تفاوت وایب کدینگ با مهندسی به کمک AI، و جایگاه برنامه‌نویس وقتی کد را دیگر خودش نمی‌نویسد.", "minutes": 14 },
+    { "n": 2, "file": "ch02", "title": "The Art of the Prompt", "titleFa": "هنر پرامپت‌نویسی", "summary": "چطور با AI واضح حرف بزنیم: زمینه، محدودیت، مثال، و تکنیک‌هایی مثل chain-of-thought.", "minutes": 15 },
+    { "n": 3, "file": "ch03", "title": "The 70% Problem", "titleFa": "مشکل ۷۰ درصد", "summary": "AI سریع تا ۷۰ درصد می‌رسد؛ ۳۰ درصد آخر چیست و کدام روش‌های کاری واقعاً جواب می‌دهند.", "minutes": 14 },
+    { "n": 4, "file": "ch04", "title": "Beyond the 70%: Maximizing Human Contribution", "titleFa": "فراتر از ۷۰ درصد: بیشترین ارزش انسانی", "summary": "مهارت‌هایی که با AI ارزشمندتر می‌شوند و نقش مهندس ارشد، میانی و تازه‌کار.", "minutes": 13 },
+    { "n": 5, "file": "ch05", "title": "Understanding Generated Code: Review, Refine, Own", "titleFa": "فهمیدن کد تولیدشده: بازبینی، اصلاح، مالکیت", "summary": "چطور کد AI را بخوانیم، دیباگ و ریفکتور کنیم و مسئولیتش را بپذیریم.", "minutes": 13 },
+    { "n": 6, "file": "ch06", "title": "AI-Driven Prototyping", "titleFa": "نمونه‌سازی سریع با AI", "summary": "ابزارهای پروتوتایپ، از ایده تا دمو، و گذر از پروتوتایپ به محصول.", "minutes": 12 },
+    { "n": 7, "file": "ch07", "title": "Building Web Applications with AI", "titleFa": "ساخت وب‌اپلیکیشن با AI", "summary": "فرانت‌اند، بک‌اند، دیتابیس و تست در یک گردش کار AI-محور.", "minutes": 15 },
+    { "n": 8, "file": "ch08", "title": "Security, Maintainability, and Reliability", "titleFa": "امنیت، نگهداشت‌پذیری و قابلیت اطمینان", "summary": "آسیب‌پذیری‌های رایج در کد AI، تست، کارایی و نگهداشت در بلندمدت.", "minutes": 16 },
+    { "n": 9, "file": "ch09", "title": "The Ethical Implications of Vibe Coding", "titleFa": "پیامدهای اخلاقی وایب کدینگ", "summary": "مالکیت فکری، شفافیت، سوگیری و اصول استفاده‌ی مسئولانه از AI.", "minutes": 12 },
+    { "n": 10, "file": "ch10", "title": "Autonomous Background Coding Agents", "titleFa": "ایجنت‌های خودکار کدنویسی", "summary": "ایجنت‌هایی که در پس‌زمینه تسک برمی‌دارند و PR می‌سازند؛ کجا خوب‌اند و کجا خطرناک.", "minutes": 13 },
+    { "n": 11, "file": "ch11", "title": "Beyond Code Generation: The Future", "titleFa": "فراتر از تولید کد: آینده‌ی توسعه با AI", "summary": "AI در تست، دیباگ، طراحی و مستندسازی؛ و این‌که برنامه‌نویسی در آینده چه شکلی می‌شود.", "minutes": 13 }
+  ]
+}
