@@ -8,6 +8,9 @@ import { CoverArt } from "@/components/CoverArt";
 import { ChapterTicks } from "@/components/Progress";
 import { BookCTA, ChapterRoute } from "@/components/ChapterRoute";
 
+// static export: only the pages generated at build time exist
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getBooks().map((b) => ({ slug: b.slug }));
 }

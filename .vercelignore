@@ -1,0 +1,9 @@
+# Not needed to build or serve the site
+.claude
+.next
+out
+node_modules
+scripts
+AGENTS.md
+CONTENT_GUIDE.md
+*.tsbuildinfo

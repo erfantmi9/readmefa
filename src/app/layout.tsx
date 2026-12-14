@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CommandPalette, SearchButton } from "@/components/CommandPalette";
 import { LogoMark } from "@/components/Icons";
-import { getIndex } from "@/lib/books";
 import "./globals.css";
 
 const vazir = Vazirmatn({
@@ -27,7 +26,6 @@ export const metadata: Metadata = {
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const index = getIndex();
   return (
     <html lang="fa" dir="rtl" className={`${vazir.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
@@ -58,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/playground" className="hover:text-ink">آزمایشگاه دموها ←</Link>
           </div>
         </footer>
-        <CommandPalette index={index} />
+        <CommandPalette />
       </body>
     </html>
   );

@@ -16,9 +16,20 @@ const norm = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+let indexPromise: Promise<IndexBook[]> | null = null;
+const loadIndex = () =>
+  (indexPromise ??= fetch("/search-index.json")
+    .then((r) => r.json() as Promise<IndexBook[]>)
+    .catch((e) => {
+      indexPromise = null;
+      throw e;
+    }));
+
 type Hit = { slug: string; book: string; color: string; file: string; n: number; titleFa: string; title: string; summary: string; minutes: number };
 
-export function CommandPalette({ index }: { index: IndexBook[] }) {
+export function CommandPalette() {
+  const [index, setIndex] = useState<IndexBook[]>([]);
+  const ensureIndex = () => loadIndex().then(setIndex, () => {});
   const [open, setOpenRaw] = useState(false);
   const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
     setOpenRaw((o) => {
@@ -64,13 +75,18 @@ export function CommandPalette({ index }: { index: IndexBook[] }) {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        ensureIndex();
         setOpen((o) => !o);
       } else if (e.key === "/" && !open && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
         e.preventDefault();
+        ensureIndex();
         setOpen(true);
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      ensureIndex();
+      setOpen(true);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("open-search", onOpen);
     return () => {

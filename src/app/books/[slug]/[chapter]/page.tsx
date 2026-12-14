@@ -9,6 +9,9 @@ import { TocNav } from "@/components/TocNav";
 import { CoverFace } from "@/components/BookCover";
 import { IconArrow, IconClock, IconLayers } from "@/components/Icons";
 
+// static export: only the pages generated at build time exist
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getBooks().flatMap((b) => b.chapters.filter((c) => hasContent(b.slug, c.file)).map((c) => ({ slug: b.slug, chapter: c.file })));
 }
