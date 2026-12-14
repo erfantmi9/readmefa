@@ -47,7 +47,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1fr_auto] md:py-20">
           <div>
-            <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">→ کتاب‌خانه</Link>
+            <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">→ همه‌ی کتاب‌ها</Link>
             <div className="mb-3 text-sm font-bold text-accent">{book.authorFa ?? book.author}</div>
             <h1 className="mb-3 text-4xl font-black leading-[1.3] tracking-tight sm:text-6xl">{book.titleFa}</h1>
             <div className="mb-6 text-muted" dir="ltr" style={{ textAlign: "right" }}>
