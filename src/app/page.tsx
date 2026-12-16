@@ -11,8 +11,10 @@ import { HeroVisual } from "@/components/HeroVisual";
 export default function Home() {
   const books = getBooks();
   const index = getIndex();
-  const chapters = books.reduce((s, b) => s + b.chapters.length, 0);
-  const hours = Math.round(books.reduce((s, b) => s + totalMinutes(b), 0) / 60);
+  // count only chapters that are actually written, so the hero never promises more than exists
+  const ready = index.flatMap((b) => b.chapters.filter((c) => c.ready));
+  const chapters = ready.length;
+  const hours = Math.round(ready.reduce((s, c) => s + c.minutes, 0) / 60);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -71,7 +73,9 @@ export default function Home() {
           <span className="text-sm text-muted">ترتیب پیشنهادی برای خواندن</span>
         </div>
         <div className="divide-y divide-line">
-          {books.map((b, i) => (
+          {books.map((b, i) => {
+            const readyCount = index[i].chapters.filter((c) => c.ready).length;
+            return (
             <Link
               key={b.slug}
               href={`/books/${b.slug}`}
@@ -92,6 +96,11 @@ export default function Home() {
                   <span className="flex items-center gap-1.5"><IconPen className="h-4 w-4" />{b.authorFa ?? b.author}</span>
                   <span className="flex items-center gap-1.5"><IconClock className="h-4 w-4" />حدود {fa(Math.round(totalMinutes(b) / 60))} ساعت</span>
                   {b.level && <span className="flex items-center gap-1.5"><IconLayers className="h-4 w-4" />{b.level}</span>}
+                  {readyCount < b.chapters.length && (
+                    <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent">
+                      در حال نگارش · {fa(readyCount)} از {fa(b.chapters.length)} فصل
+                    </span>
+                  )}
                 </div>
                 <ChapterTicks slug={b.slug} files={b.chapters.map((c) => c.file)} color={b.color} className="max-w-md" />
               </div>
@@ -99,7 +108,8 @@ export default function Home() {
                 <IconArrow className="h-6 w-6" />
               </span>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

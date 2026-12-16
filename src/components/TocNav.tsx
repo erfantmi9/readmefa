@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 
 type Item = { depth: 2 | 3; text: string; id: string };
 
@@ -29,10 +30,14 @@ export function TocNav({ items }: { items: Item[] }) {
           <a
             key={i.id}
             href={`#${i.id}`}
-            className={`-mr-px block border-r-2 py-1 text-[13px] leading-6 transition ${i.depth === 3 ? "pr-6" : "pr-3"} ${
-              active === i.id ? "border-accent font-bold text-accent" : "border-transparent text-muted hover:text-ink"
+            className={`relative block py-1 text-[13px] leading-6 transition-colors ${i.depth === 3 ? "pr-6" : "pr-3"} ${
+              active === i.id ? "font-bold text-accent" : "text-muted hover:text-ink"
             }`}
           >
+            {/* one indicator that slides between sections instead of each link toggling its own border */}
+            {active === i.id && (
+              <motion.span layoutId="toc-indicator" className="absolute -right-px top-1 bottom-1 w-0.5 rounded-full bg-accent" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+            )}
             {i.text}
           </a>
         ))}

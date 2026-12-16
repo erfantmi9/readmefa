@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import Link from "next/link";
+import { motion, AnimatePresence, useScroll, useSpring, useTransform, useMotionValueEvent } from "motion/react";
 import { fa } from "@/lib/fa";
 import { IconCheck } from "./Icons";
 
@@ -49,6 +50,7 @@ export function setRead(slug: string, file: string, read: boolean) {
   all[slug] = [...set];
   localStorage.setItem(KEY, JSON.stringify(all));
   emit();
+  window.dispatchEvent(new Event("ketab:change")); // the review store listens for this
 }
 
 export type LastVisit = { slug: string; file: string; p: number; t: number };
@@ -106,43 +108,38 @@ export function ReadDot({ slug, file }: { slug: string; file: string }) {
 
 /* ---------- reading progress: top bar + floating "time left" pill; remembers position ---------- */
 export function ScrollProgress({ slug, file, minutes }: { slug?: string; file?: string; minutes?: number }) {
-  const [p, setP] = useState(0);
+  // the bar and ring follow a spring on the scroll position (no React render per scroll event);
+  // React state only changes when the whole-percent value does, for the pill text
+  const { scrollYProgress } = useScroll();
+  const smooth = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
+  const [pct, setPct] = useState(0);
   const saved = useRef(0);
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const h = document.documentElement;
-        const v = Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight));
-        setP(v);
-        if (slug && file && Math.abs(v - saved.current) > 0.02) {
-          saved.current = v;
-          localStorage.setItem(LAST, JSON.stringify({ slug, file, p: v, t: Date.now() } satisfies LastVisit));
-          emit();
-        }
-      });
-    };
-    if (slug && file) localStorage.setItem(LAST, JSON.stringify({ slug, file, p: 0, t: Date.now() } satisfies LastVisit));
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", on);
-    };
-  }, [slug, file]);
-
-  const left = minutes ? Math.max(1, Math.ceil(minutes * (1 - p))) : 0;
   const R = 9;
   const C = 2 * Math.PI * R;
+  const dash = useTransform(smooth, (v) => C * (1 - v));
+
+  useEffect(() => {
+    if (slug && file) localStorage.setItem(LAST, JSON.stringify({ slug, file, p: 0, t: Date.now() } satisfies LastVisit));
+  }, [slug, file]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    setPct(Math.round(v * 100));
+    if (slug && file && Math.abs(v - saved.current) > 0.02) {
+      saved.current = v;
+      localStorage.setItem(LAST, JSON.stringify({ slug, file, p: v, t: Date.now() } satisfies LastVisit));
+      emit();
+    }
+  });
+
+  const left = minutes ? Math.max(1, Math.ceil(minutes * (1 - pct / 100))) : 0;
 
   return (
     <>
       <div className="fixed inset-x-0 top-16 z-30 h-[3px]" dir="ltr">
-        <div className="h-full bg-accent" style={{ transform: `scaleX(${p})`, transformOrigin: "right" }} />
+        <motion.div className="h-full origin-right bg-accent" style={{ scaleX: smooth }} />
       </div>
       <AnimatePresence>
-        {minutes && p > 0.04 && p < 0.97 && (
+        {minutes && pct > 4 && pct < 97 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -151,10 +148,10 @@ export function ScrollProgress({ slug, file, minutes }: { slug?: string; file?: 
           >
             <svg viewBox="0 0 24 24" className="h-6 w-6 -rotate-90">
               <circle cx="12" cy="12" r={R} fill="none" stroke="var(--line)" strokeWidth="3" />
-              <circle cx="12" cy="12" r={R} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p)} />
+              <motion.circle cx="12" cy="12" r={R} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeDasharray={C} style={{ strokeDashoffset: dash }} />
             </svg>
             <span className="tabular-nums">
-              {fa(Math.round(p * 100))}٪ <span className="text-muted">· حدود {fa(left)} دقیقه مانده</span>
+              {fa(pct)}٪ <span className="text-muted">· حدود {fa(left)} دقیقه مانده</span>
             </span>
           </motion.div>
         )}
@@ -206,7 +203,12 @@ export function MarkRead({ slug, file, n, total }: { slug: string; file: string;
             {read ? "خوانده شد" : "علامت بزن: خواندم"}
           </motion.button>
         </div>
-        {read && <div className="mt-3 text-xs text-muted">برای برداشتن علامت دوباره بزن</div>}
+        {read && (
+          <div className="mt-4 space-y-1 text-sm">
+            <Link href="/review" className="font-bold text-accent hover:underline">فلش‌کارت‌های این فصل به «مرور امروز» اضافه شد ←</Link>
+            <div className="text-xs text-muted">برای برداشتن علامت دوباره بزن</div>
+          </div>
+        )}
       </div>
     </div>
   );

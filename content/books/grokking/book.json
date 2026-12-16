@@ -30,6 +30,6 @@
     { "n": 10, "file": "ch10", "title": "Greedy Algorithms", "titleFa": "الگوریتم‌های حریصانه", "summary": "زمان‌بندی کلاس، مسئله‌ی کوله‌پشتی، پوشش مجموعه و الگوریتم‌های تقریبی.", "minutes": 11 },
     { "n": 11, "file": "ch11", "title": "Dynamic Programming", "titleFa": "برنامه‌نویسی پویا", "summary": "کوله‌پشتی با جدول، طولانی‌ترین زیررشته و زیردنباله‌ی مشترک.", "minutes": 15 },
     { "n": 12, "file": "ch12", "title": "k-Nearest Neighbors", "titleFa": "k-نزدیک‌ترین همسایه (KNN)", "summary": "طبقه‌بندی و رگرسیون با KNN، انتخاب ویژگی، و مقدمه‌ای بر یادگیری ماشین.", "minutes": 11 },
-    { "n": 13, "file": "ch13", "title": "Where to Go Next", "titleFa": "قدم بعدی کجاست؟", "summary": "اندیس معکوس، تبدیل فوریه، الگوریتم‌های موازی، MapReduce، فیلتر بلوم، HyperLogLog، هش‌ها و رمزنگاری.", "minutes": 12 }
+    { "n": 13, "file": "ch13", "title": "Where to Go Next", "titleFa": "قدم بعدی کجاست؟", "summary": "رگرسیون خطی، ایندکس معکوس، تبدیل فوریه، الگوریتم‌های موازی، MapReduce، فیلتر بلوم، HyperLogLog، هش‌ها و رمزنگاری.", "minutes": 12 }
   ]
 }

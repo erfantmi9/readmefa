@@ -55,6 +55,10 @@ const validators = {
 };
 
 let errors = 0;
+// English term → Persian wordings → where; used to warn about the same term translated differently
+const termFa = new Map();
+const textOf = (c) => (typeof c === "string" || typeof c === "number" ? String(c) : Array.isArray(c) ? c.map(textOf).join("") : c?.props ? textOf(c.props.children) : "");
+let currentLabel = "";
 const fail = (file, msg) => {
   errors++;
   console.error(`✗ ${file}: ${msg}`);
@@ -65,6 +69,15 @@ function makeComponents(file, used) {
   for (const name of KNOWN) {
     comps[name] = (props) => {
       used.add(name);
+      if (name === "Term" && typeof props.en === "string") {
+        // "(RAG)"-style trailing abbreviations, ZWNJ vs space and letter case don't count as a different wording
+        const strip = (s) => s.replace(/\s*\([A-Za-z][^)]*\)\s*$/, "").trim();
+        const key = strip(props.en).toLowerCase().replace(/\s+/g, " ");
+        const fa = strip(textOf(props.children)).replace(/\u200c/g, " ").replace(/\s+/g, " ").toLowerCase();
+        const m = termFa.get(key) ?? new Map();
+        m.set(fa, [...(m.get(fa) ?? []), currentLabel]);
+        termFa.set(key, m);
+      }
       const v = validators[name];
       if (v) {
         const r = v(props);
@@ -117,6 +130,7 @@ for (const slug of slugs) {
     const p = join(dir, `${ch.file}.mdx`);
     const label = `${slug}/${ch.file}.mdx`;
     if (!existsSync(p)) { fail(label, "file missing"); continue; }
+    currentLabel = label;
     const { words, used } = await checkMdx(p, label);
     total += words;
     const visuals = [...used].filter((n) => !["Callout", "KeyIdea", "Term", "Example", "Analogy", "Quiz", "Flashcards"].includes(n));
@@ -127,6 +141,13 @@ for (const slug of slugs) {
     console.log(`${warn.length ? "!" : "✓"} ${label}  ~${words} words  [${[...used].join(", ")}]${warn.length ? "  ⚠ " + warn.join(", ") : ""}`);
   }
   console.log(`  ${slug}: ~${total} words total\n`);
+}
+
+const mixed = [...termFa.entries()].filter(([, m]) => m.size > 1);
+if (mixed.length) {
+  console.log(`⚠ ${mixed.length} term(s) use different Persian wordings (see /glossary → «معادل‌های ناهماهنگ»):`);
+  for (const [en, m] of mixed) console.log(`   ${en}: ${[...m.entries()].map(([fa, where]) => `«${fa}» (${where.join(", ")})`).join(" / ")}`);
+  console.log("");
 }
 
 if (errors) { console.error(`\n${errors} error(s)`); process.exit(1); }

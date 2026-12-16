@@ -507,13 +507,24 @@ body {
   margin-top: 1.6em;
 }
 .prose-fa p {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: start;
+}
+/* justify only where lines are long enough; on phones it opens wide gaps between Persian words */
+@media (min-width: 640px) {
+  .prose-fa p {
+    text-align: justify;
+    text-justify: inter-word;
+  }
 }
 .prose-fa a {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+/* popovers inside the text (term preview) style their own links */
+.prose-fa [role="tooltip"] a {
+  color: inherit;
+  text-decoration: none;
 }
 .prose-fa strong {
   font-weight: 700;

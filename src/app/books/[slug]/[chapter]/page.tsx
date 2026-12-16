@@ -6,6 +6,7 @@ import { getBook, getBooks, hasContent, fa } from "@/lib/books";
 import { getToc } from "@/lib/toc";
 import { MarkRead, ReadDot, ScrollProgress } from "@/components/Progress";
 import { TocNav } from "@/components/TocNav";
+import { MobileChapterNav } from "@/components/MobileChapterNav";
 import { CoverFace } from "@/components/BookCover";
 import { IconArrow, IconClock, IconLayers } from "@/components/Icons";
 
@@ -41,10 +42,19 @@ export default async function ChapterPage({ params }: PageProps<"/books/[slug]/[
   return (
     <div style={{ "--accent": book.color } as CSSProperties}>
       <ScrollProgress slug={slug} file={chapter} minutes={minutes} />
+      {/* keyed by chapter so the sheet closes after navigating to another chapter */}
+      <MobileChapterNav
+        key={chapter}
+        slug={slug}
+        current={chapter}
+        bookTitle={book.titleFa}
+        toc={toc}
+        chapters={book.chapters.map((x) => ({ n: x.n, file: x.file, titleFa: x.titleFa, ready: hasContent(slug, x.file) }))}
+      />
 
       {/* ---------- chapter hero ---------- */}
       <header className="relative overflow-hidden border-b border-line" style={{ background: `color-mix(in oklab, ${book.color} 7%, var(--bg))` }}>
-        <div className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 select-none text-[14rem] font-black leading-none numeral-outline sm:text-[22rem]" aria-hidden>
+        <div className="pointer-events-none absolute left-2 top-1/2 hidden -translate-y-1/2 select-none text-[14rem] font-black leading-none numeral-outline sm:block sm:text-[22rem]" aria-hidden>
           {fa(c.n)}
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">

@@ -77,16 +77,7 @@ export function Example({ title, children }: { title?: string; children: ReactNo
   );
 }
 
-export function Term({ en, children }: { en: string; children: ReactNode }) {
-  return (
-    <span className="font-semibold">
-      <span className="border-b border-dotted border-accent">{children}</span>
-      <span className="mx-1 whitespace-nowrap font-mono text-[0.7em] font-normal text-muted" dir="ltr">
-        ({en})
-      </span>
-    </span>
-  );
-}
+export { Term } from "./Term";
 
 export function Table({ headers, rows, caption }: { headers: string[]; rows: ReactNode[][]; caption?: string }) {
   return (

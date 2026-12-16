@@ -1,20 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import type { IndexBook } from "@/lib/books";
 import { fa } from "@/lib/fa";
 import { IconSearch, IconClock } from "./Icons";
 
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/ي/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/[‌ً-ٟ]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+import { fold as norm, prepare, searchSections, snippet, tokens, type PreparedSection, type Section } from "@/lib/search";
 
 let indexPromise: Promise<IndexBook[]> | null = null;
 const loadIndex = () =>
@@ -25,11 +18,47 @@ const loadIndex = () =>
       throw e;
     }));
 
+// Full text of every chapter (~2 MB, gzip ~600 KB), fetched the first time the palette opens.
+let textPromise: Promise<PreparedSection[]> | null = null;
+const loadText = () =>
+  (textPromise ??= fetch("/search-text.json")
+    .then((r) => r.json() as Promise<Section[]>)
+    .then(prepare)
+    .catch((e) => {
+      textPromise = null;
+      throw e;
+    }));
+
+function warmSearch() {
+  loadIndex().catch(() => {});
+  loadText().catch(() => {});
+  loadGlossary().catch(() => {});
+}
+
+type GTerm = { en: string; fa: { text: string }[]; uses: unknown[] };
+let glossaryPromise: Promise<(GTerm & { key: string })[]> | null = null;
+const loadGlossary = () =>
+  (glossaryPromise ??= fetch("/glossary.json")
+    .then((r) => r.json() as Promise<GTerm[]>)
+    .then((g) => g.map((t) => ({ ...t, key: norm(`${t.en} ${t.fa.map((x) => x.text).join(" ")}`) })))
+    .catch((e) => {
+      glossaryPromise = null;
+      throw e;
+    }));
+
+type Item = { kind: "chapter"; h: Hit } | { kind: "term"; t: GTerm } | { kind: "section"; x: PreparedSection };
+
 type Hit = { slug: string; book: string; color: string; file: string; n: number; titleFa: string; title: string; summary: string; minutes: number };
 
 export function CommandPalette() {
   const [index, setIndex] = useState<IndexBook[]>([]);
-  const ensureIndex = () => loadIndex().then(setIndex, () => {});
+  const [text, setText] = useState<PreparedSection[] | null>(null);
+  const [glossary, setGlossary] = useState<(GTerm & { key: string })[]>([]);
+  const ensureIndex = () => {
+    loadIndex().then(setIndex, () => {});
+    loadText().then(setText, () => {});
+    loadGlossary().then(setGlossary, () => {});
+  };
   const [open, setOpenRaw] = useState(false);
   const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
     setOpenRaw((o) => {
@@ -67,9 +96,40 @@ export function CommandPalette() {
       })
       .filter((x): x is { h: Hit & { hay: string }; score: number } => !!x)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 20)
+      .slice(0, 4)
       .map((x) => x.h);
   }, [q, all]);
+
+  // section search runs on a deferred query so typing stays smooth on the 1,000+ sections
+  const dq = useDeferredValue(q);
+  const words = useMemo(() => tokens(dq), [dq]);
+  const sectionHits = useMemo(() => (text && words.length ? searchSections(text, dq) : []), [text, dq, words]);
+  // glossary: terms whose English or Persian name contains every query word; exact English match first
+  const termHits = useMemo(() => {
+    const ws = tokens(q);
+    if (!ws.length) return [];
+    const nq = norm(q);
+    return glossary
+      .filter((t) => ws.every((w) => t.key.includes(w)))
+      .sort((a, b) => Number(norm(b.en) === nq) - Number(norm(a.en) === nq) || a.en.length - b.en.length)
+      .slice(0, 3);
+  }, [q, glossary]);
+  const items: Item[] = useMemo(
+    () => [
+      ...hits.map((h) => ({ kind: "chapter" as const, h })),
+      ...termHits.map((t) => ({ kind: "term" as const, t })),
+      ...sectionHits.map((x) => ({ kind: "section" as const, x })),
+    ],
+    [hits, termHits, sectionHits],
+  );
+  const chapterOf = useMemo(() => {
+    const m = new Map<string, { book: string; color: string; n: number; titleFa: string }>();
+    for (const b of index) {
+      m.set(`${b.slug}/overview`, { book: b.titleFa, color: b.color, n: 0, titleFa: "معرفی کتاب" });
+      for (const c of b.chapters) m.set(`${b.slug}/${c.file}`, { book: b.titleFa, color: b.color, n: c.n, titleFa: c.titleFa });
+    }
+    return m;
+  }, [index]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -99,9 +159,12 @@ export function CommandPalette() {
     list.current?.querySelector(`[data-i="${sel}"]`)?.scrollIntoView({ block: "nearest" });
   }, [sel]);
 
-  const go = (h: Hit) => {
+  const go = (it: Item) => {
     setOpen(false);
-    router.push(`/books/${h.slug}/${h.file}`);
+    if (it.kind === "chapter") return router.push(`/books/${it.h.slug}/${it.h.file}`);
+    if (it.kind === "term") return router.push(`/glossary?q=${encodeURIComponent(it.t.en)}`);
+    const { s, f, id } = it.x;
+    router.push(`/books/${s}${f === "overview" ? "" : `/${f}`}${id ? `#${id}` : ""}`);
   };
 
   return (
@@ -136,50 +199,109 @@ export function CommandPalette() {
                 onKeyDown={(e) => {
                   if (e.key === "ArrowDown") {
                     e.preventDefault();
-                    setSel((s) => Math.min(hits.length - 1, s + 1));
+                    setSel((s) => Math.min(items.length - 1, s + 1));
                   } else if (e.key === "ArrowUp") {
                     e.preventDefault();
                     setSel((s) => Math.max(0, s - 1));
-                  } else if (e.key === "Enter" && hits[sel]) go(hits[sel]);
+                  } else if (e.key === "Enter" && items[sel]) go(items[sel]);
                   else if (e.key === "Escape") setOpen(false);
                 }}
-                placeholder="دنبال چه می‌گردی؟ مثلاً «تکثیر»، «تست» یا «LSM»"
+                placeholder="در متن همه‌ی فصل‌ها بگرد: «Raft»، «پایگاه داده»، «LoRA»…"
                 className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
               />
               <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted">Esc</kbd>
             </div>
             <div ref={list} className="max-h-[55vh] overflow-y-auto p-2">
               {!q && <div className="px-3 pt-2 pb-1 text-xs font-bold text-muted">چند فصل برای شروع</div>}
-              {hits.length === 0 && <div className="px-3 py-10 text-center text-muted">چیزی پیدا نشد. کلمه‌ی دیگری امتحان کن.</div>}
-              {hits.map((h, i) => (
-                <button
-                  key={`${h.slug}-${h.file}`}
-                  data-i={i}
-                  onMouseEnter={() => setSel(i)}
-                  onClick={() => go(h)}
-                  className={`flex w-full items-start gap-3 rounded-xl px-3 py-3 text-start transition ${i === sel ? "bg-surface-2" : ""}`}
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-sm font-black text-white" style={{ background: h.color }}>
-                    {fa(h.n)}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-bold leading-7">{h.titleFa}</span>
-                    <span className="block truncate text-xs text-muted">{h.summary}</span>
-                  </span>
-                  <span className="flex shrink-0 flex-col items-end gap-1 text-[11px] text-muted">
-                    <span>{h.book}</span>
-                    <span className="flex items-center gap-1">
-                      <IconClock className="h-3 w-3" />
-                      {fa(h.minutes)} دقیقه
-                    </span>
-                  </span>
-                </button>
-              ))}
+              {q && hits.length > 0 && <div className="px-3 pt-2 pb-1 text-xs font-bold text-muted">فصل‌ها</div>}
+              {items.map((it, i) => {
+                if (it.kind === "chapter") {
+                  const h = it.h;
+                  return (
+                    <button
+                      key={`c-${h.slug}-${h.file}`}
+                      data-i={i}
+                      onMouseEnter={() => setSel(i)}
+                      onClick={() => go(it)}
+                      className={`flex w-full items-start gap-3 rounded-xl px-3 py-3 text-start transition ${i === sel ? "bg-surface-2" : ""}`}
+                    >
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-sm font-black text-white" style={{ background: h.color }}>
+                        {fa(h.n)}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-bold leading-7">{h.titleFa}</span>
+                        <span className="block truncate text-xs text-muted">{h.summary}</span>
+                      </span>
+                      <span className="flex shrink-0 flex-col items-end gap-1 text-[11px] text-muted">
+                        <span>{h.book}</span>
+                        <span className="flex items-center gap-1">
+                          <IconClock className="h-3 w-3" />
+                          {fa(h.minutes)} دقیقه
+                        </span>
+                      </span>
+                    </button>
+                  );
+                }
+                if (it.kind === "term") {
+                  const t = it.t;
+                  return (
+                    <Fragment key={`t-${t.en}`}>
+                      {i === hits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">واژه‌نامه</div>}
+                      <button
+                        data-i={i}
+                        onMouseEnter={() => setSel(i)}
+                        onClick={() => go(it)}
+                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition ${i === sel ? "bg-surface-2" : ""}`}
+                      >
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft font-mono text-xs font-black text-accent">Aa</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="font-bold">{t.fa[0]?.text}</span>
+                          <span className="mr-2 font-mono text-xs text-muted" dir="ltr">{t.en}</span>
+                        </span>
+                        <span className="shrink-0 text-[11px] text-muted">{fa(t.uses.length)} جا</span>
+                      </button>
+                    </Fragment>
+                  );
+                }
+                const x = it.x;
+                const c = chapterOf.get(`${x.s}/${x.f}`);
+                return (
+                  <Fragment key={`s-${x.s}-${x.f}-${x.id}`}>
+                    {i === hits.length + termHits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">داخل متن</div>}
+                    <button
+                      data-i={i}
+                      onMouseEnter={() => setSel(i)}
+                      onClick={() => go(it)}
+                      className={`block w-full rounded-xl px-3 py-2.5 text-start transition ${i === sel ? "bg-surface-2" : ""}`}
+                    >
+                      <span className="mb-0.5 flex items-center gap-2 text-[11px] text-muted">
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c?.color }} />
+                        <span className="truncate">
+                          {c?.book}
+                          {c ? ` · ${c.n ? `فصل ${fa(c.n)}: ` : ""}${c.titleFa}` : ""}
+                        </span>
+                      </span>
+                      {x.h && <span className="block font-bold leading-7">{x.h}</span>}
+                      <span className="line-clamp-2 block text-[13px] leading-6 text-muted">
+                        {snippet(x.t, words).map((p, k) =>
+                          p.hit ? (
+                            <mark key={k} className="rounded bg-accent-soft px-0.5 font-bold text-ink">{p.text}</mark>
+                          ) : (
+                            <Fragment key={k}>{p.text}</Fragment>
+                          ),
+                        )}
+                      </span>
+                    </button>
+                  </Fragment>
+                );
+              })}
+              {q && items.length === 0 && (text || !tokens(q).length) && <div className="px-3 py-10 text-center text-muted">چیزی پیدا نشد. کلمه‌ی دیگری امتحان کن.</div>}
+              {q && !text && <div className="px-3 py-4 text-center text-xs text-muted">در حال آماده کردن جستجوی متن کامل…</div>}
             </div>
             <div className="flex items-center gap-4 border-t border-line bg-surface-2/50 px-5 py-2.5 text-[11px] text-muted">
               <span><kbd className="font-mono">↑↓</kbd> جابه‌جایی</span>
               <span><kbd className="font-mono">Enter</kbd> باز کردن</span>
-              <span className="mr-auto">{fa(all.length)} فصل قابل جستجو</span>
+              <span className="mr-auto">{q && text ? `${fa(sectionHits.length)} بخش پیدا شد` : `${fa(all.length)} فصل قابل جستجو`}</span>
             </div>
           </motion.div>
         </motion.div>
@@ -192,6 +314,9 @@ export function SearchButton({ wide = false }: { wide?: boolean }) {
   return (
     <button
       onClick={() => window.dispatchEvent(new Event("open-search"))}
+      // start downloading the index on hover/focus, so results are ready by the time the palette opens
+      onPointerEnter={warmSearch}
+      onFocus={warmSearch}
       className={`group flex items-center gap-3 rounded-full border border-line bg-surface text-muted transition hover:border-ink/30 hover:text-ink ${
         wide ? "h-14 w-full max-w-lg px-5 text-base shadow-sm" : "h-9 px-3 text-sm"
       }`}

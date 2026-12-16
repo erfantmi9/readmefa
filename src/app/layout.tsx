@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CommandPalette, SearchButton } from "@/components/CommandPalette";
 import { LogoMark } from "@/components/Icons";
+import { ReviewBadge } from "@/components/review/ReviewBadge";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const vazir = Vazirmatn({
@@ -32,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col">
+        <MotionProvider>
         <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/75 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Readme.fa، صفحه‌ی اصلی">
@@ -42,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <div className="mr-auto flex items-center gap-2">
               <SearchButton />
+              <ReviewBadge />
               <ThemeToggle />
             </div>
           </div>
@@ -53,10 +57,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <LogoMark className="h-5 w-5" />
               خلاصه و توضیح آموزشی به زبان فارسی · برای مطالعه‌ی شخصی
             </div>
-            <Link href="/playground" className="hover:text-ink">آزمایشگاه دموها ←</Link>
+            <div className="flex items-center gap-5">
+              <Link href="/review" className="hover:text-ink">مرور امروز</Link>
+              <Link href="/glossary" className="hover:text-ink">واژه‌نامه</Link>
+              <Link href="/playground" className="hover:text-ink">آزمایشگاه دموها ←</Link>
+            </div>
           </div>
         </footer>
         <CommandPalette />
+        </MotionProvider>
       </body>
     </html>
   );

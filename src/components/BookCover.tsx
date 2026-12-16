@@ -11,11 +11,11 @@ const sizes: Record<Size, { w: string }> = {
 };
 
 /** Flat cover face: generative art + typeset title. */
-export function CoverFace({ book, size = "md" }: { book: Book; size?: Size }) {
+export function CoverFace({ book, size = "md", priority = false }: { book: Book; size?: Size; priority?: boolean }) {
   if (book.cover) {
     return (
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[3px_8px_8px_3px] bg-surface-2" dir="ltr">
-        <Image src={book.cover} alt={book.title} fill sizes={size === "lg" ? "256px" : size === "md" ? "208px" : "112px"} className="object-cover" />
+        <Image src={book.cover} alt={book.title} fill sizes={size === "lg" ? "256px" : size === "md" ? "208px" : "112px"} className="object-cover" priority={priority} />
         {/* binding: dark strip + crease highlight, so a flat scan still reads as a book */}
         <div className="absolute inset-y-0 left-0 w-[7%] bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
         <div className="absolute inset-y-0 left-[6%] w-px bg-white/30" />
@@ -40,11 +40,11 @@ export function CoverFace({ book, size = "md" }: { book: Book; size?: Size }) {
 }
 
 /** A physical-looking book: cover, page edge, and a soft floor shadow. Tilts on hover of a `.group` ancestor. */
-export function Book3D({ book, size = "md", className = "" }: { book: Book; size?: Size; className?: string }) {
+export function Book3D({ book, size = "md", className = "", priority = false }: { book: Book; size?: Size; className?: string; priority?: boolean }) {
   return (
     <div className={`book3d ${/(^|\s)w-/.test(className) ? "" : sizes[size].w} ${className}`} style={{ ["--book" as string]: book.color }}>
       <div className="book3d-inner">
-        <CoverFace book={book} size={size} />
+        <CoverFace book={book} size={size} priority={priority} />
         <div className="book3d-pages" />
         <div className="book3d-back" />
       </div>

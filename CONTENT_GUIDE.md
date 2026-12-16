@@ -110,6 +110,7 @@ Never set purple/violet/indigo colors in any prop: the site owner dislikes purpl
 ### Review
 - `<Quiz questions={[{ q: "…", options: ["…","…","…"], answer: 1, explain: "…" }]} />` (answer is the 0-based index)
 - `<Flashcards cards={[{ front: "…", back: "…" }]} />`
+  Every card also feeds the spaced-repetition page (/review). A card is identified by its book, chapter and `front` text: editing the `back` keeps the reader's progress, editing the `front` starts that card over. Keep fronts short and self-contained (they are shown without the chapter around them).
 
 ## overview.mdx
 

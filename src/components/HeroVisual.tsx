@@ -58,7 +58,7 @@ export function HeroVisual({ books }: HeroVisualProps) {
                 className="hero-book-link"
                 aria-label={`خواندن ${book.titleFa}`}
               >
-                <Book3D book={book} size="lg" className={pos.width} />
+                <Book3D book={book} size="lg" className={pos.width} priority />
               </Link>
             </motion.div>
           );
