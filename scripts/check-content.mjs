@@ -55,6 +55,8 @@ const validators = {
 };
 
 let errors = 0;
+// Chapters listed in book.json without an .mdx file yet; the site shows them as "coming soon"
+const planned = [];
 // English term → Persian wordings → where; used to warn about the same term translated differently
 const termFa = new Map();
 const textOf = (c) => (typeof c === "string" || typeof c === "number" ? String(c) : Array.isArray(c) ? c.map(textOf).join("") : c?.props ? textOf(c.props.children) : "");
@@ -129,7 +131,11 @@ for (const slug of slugs) {
   for (const ch of files) {
     const p = join(dir, `${ch.file}.mdx`);
     const label = `${slug}/${ch.file}.mdx`;
-    if (!existsSync(p)) { fail(label, "file missing"); continue; }
+    if (!existsSync(p)) {
+      if (ch.file === "overview") fail(label, "file missing");
+      else { planned.push(label); console.log(`… ${label}  not written yet (shown as coming soon)`); }
+      continue;
+    }
     currentLabel = label;
     const { words, used } = await checkMdx(p, label);
     total += words;
@@ -149,6 +155,8 @@ if (mixed.length) {
   for (const [en, m] of mixed) console.log(`   ${en}: ${[...m.entries()].map(([fa, where]) => `«${fa}» (${where.join(", ")})`).join(" / ")}`);
   console.log("");
 }
+
+if (planned.length) console.log(`… ${planned.length} chapter(s) listed in book.json but not written yet\n`);
 
 if (errors) { console.error(`\n${errors} error(s)`); process.exit(1); }
 console.log("All content OK");

@@ -11,6 +11,8 @@ npm run check    # همه‌ی فایل‌های MDX را کامپایل و اع
 npm run build
 ```
 
+> **ویندوز:** `npm run build` را از مسیری با حرف درایو بزرگ اجرا کن (`C:\Projects\...`). اگر مسیر جاری با `c:` کوچک باشد (مثلاً ترمینال VS Code)، Node ماژول React را دو بار بار می‌کند و پیش‌رندر با خطای `Cannot read properties of null (reading 'useContext')` می‌شکند. راه سریع: `cd C:\Projects\mine\ketab` قبل از build.
+
 ## ساختار
 
 ```
