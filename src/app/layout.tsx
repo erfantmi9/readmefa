@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Vazirmatn, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -6,6 +6,7 @@ import { CommandPalette, SearchButton } from "@/components/CommandPalette";
 import { LogoMark } from "@/components/Icons";
 import { ReviewBadge } from "@/components/review/ReviewBadge";
 import { MotionProvider } from "@/components/MotionProvider";
+import { Pwa } from "@/components/pwa/Pwa";
 import "./globals.css";
 
 const vazir = Vazirmatn({
@@ -23,6 +24,15 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: { default: "Readme.fa · کتاب‌های مهندسی نرم‌افزار به فارسی", template: "%s · Readme.fa" },
   description: "توضیح فارسی و تعاملی کتاب‌های مهندسی نرم‌افزار",
+  icons: { apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Readme.fa", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5efe4" },
+    { media: "(prefers-color-scheme: dark)", color: "#100f0d" },
+  ],
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
@@ -65,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <CommandPalette />
+        <Pwa />
         </MotionProvider>
       </body>
     </html>

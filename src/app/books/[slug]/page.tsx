@@ -7,6 +7,7 @@ import { Book3D } from "@/components/BookCover";
 import { CoverArt } from "@/components/CoverArt";
 import { ChapterTicks } from "@/components/Progress";
 import { BookCTA, ChapterRoute } from "@/components/ChapterRoute";
+import { SaveOffline } from "@/components/pwa/SaveOffline";
 
 // static export: only the pages generated at build time exist
 export const dynamicParams = false;
@@ -73,6 +74,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
               <a href="#chapters" className="rounded-full border border-line bg-surface/70 px-6 py-3.5 font-bold backdrop-blur hover:bg-surface">
                 نقشه‌ی فصل‌ها
               </a>
+              <SaveOffline slug={slug} files={chapters.filter((c) => c.ready).map((c) => c.file)} />
             </div>
             <ChapterTicks slug={slug} files={book.chapters.map((c) => c.file)} color={book.color} className="mt-8 max-w-md" />
           </div>
