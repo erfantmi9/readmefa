@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { motion, LayoutGroup } from "motion/react";
 import { DemoFrame, Btn, Seg } from "./shared";
 import { fa } from "@/lib/fa";
-import { PALETTE } from "@/components/mdx/charts";
+import { PALETTE } from "@/components/mdx/chartShell";
 
 const KEYS = Array.from({ length: 24 }, (_, i) => `user${i + 1}`);
 const PARTITIONS = 12;

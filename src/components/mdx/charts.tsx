@@ -23,8 +23,9 @@ import {
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { fa } from "@/lib/fa";
+import { PALETTE, FIGURE_CLASS, ShellInner, barHeight, LINE_HEIGHT, PIE_HEIGHT, RADAR_HEIGHT } from "./chartShell";
 
-export const PALETTE = ["#0284c7", "#ea580c", "#059669", "#e11d48", "#ca8a04", "#0d9488", "#64748b", "#65a30d"];
+export { PALETTE };
 
 type Series = { key: string; label?: string; color?: string };
 type Row = Record<string, string | number>;
@@ -42,22 +43,20 @@ const tooltipStyle = {
   cursor: { fill: "var(--accent-soft)" },
 };
 
-function Frame({ title, caption, children, height = 320 }: { title?: string; caption?: string; children: ReactNode; height?: number }) {
+function Frame({ title, caption, children, height = LINE_HEIGHT }: { title?: string; caption?: string; children: ReactNode; height?: number }) {
   return (
     <motion.figure
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5 }}
-      className="not-prose my-8 rounded-2xl border border-line bg-surface p-5"
+      className={FIGURE_CLASS}
     >
-      {title && <div className="mb-4 font-extrabold">{title}</div>}
-      <div style={{ height }} dir="ltr">
+      <ShellInner title={title} caption={caption} height={height}>
         <ResponsiveContainer width="100%" height="100%">
           {children as React.ReactElement}
         </ResponsiveContainer>
-      </div>
-      {caption && <figcaption className="mt-3 text-center text-xs text-muted">{caption}</figcaption>}
+      </ShellInner>
     </motion.figure>
   );
 }
@@ -83,7 +82,7 @@ export function BarChart({
   horizontal?: boolean;
   stacked?: boolean;
 }) {
-  const height = horizontal ? Math.max(220, data.length * (44 + series.length * 10)) : 320;
+  const height = barHeight(data.length, series.length, horizontal);
   return (
     <Frame title={title} caption={caption} height={height}>
       <RBarChart data={data} layout={horizontal ? "vertical" : "horizontal"} margin={{ top: 8, right: 16, left: horizontal ? 24 : 0, bottom: 8 }}>
@@ -160,7 +159,7 @@ export function LineChart({
 
 export function PieChart({ title, caption, data, unit }: { title?: string; caption?: string; data: { name: string; value: number; color?: string }[]; unit?: string }) {
   return (
-    <Frame title={title} caption={caption} height={300}>
+    <Frame title={title} caption={caption} height={PIE_HEIGHT}>
       <RPieChart>
         <Pie
           data={data}
@@ -184,7 +183,7 @@ export function PieChart({ title, caption, data, unit }: { title?: string; capti
 
 export function RadarChart({ title, caption, data, series, max }: { title?: string; caption?: string; data: Row[]; series: Series[]; max?: number }) {
   return (
-    <Frame title={title} caption={caption} height={360}>
+    <Frame title={title} caption={caption} height={RADAR_HEIGHT}>
       <RRadarChart data={data} outerRadius="72%">
         <PolarGrid stroke="var(--line)" />
         <PolarAngleAxis dataKey="axis" tick={{ ...axisStyle, fill: "var(--ink)" }} />
