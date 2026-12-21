@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { ConceptMap, MapTerm } from "@/lib/conceptMap";
 import { fa } from "@/lib/fa";
+import { BOOK_R, TERM_FONT, bookLabelY, labelX, termRadius } from "@/lib/conceptMapGeometry";
 
 type View = { x: number; y: number; k: number };
 type Focus = { kind: "term"; key: string } | { kind: "book"; slug: string } | null;
@@ -11,7 +12,7 @@ type Focus = { kind: "term"; key: string } | { kind: "book"; slug: string } | nu
 const MIN_K = 0.6;
 const MAX_K = 4;
 const clampK = (k: number) => Math.min(MAX_K, Math.max(MIN_K, k));
-const radius = (t: MapTerm) => 4 + t.links.length * 1.6;
+const radius = (t: MapTerm) => termRadius(t.links.length);
 
 export function ConceptMapView({ map }: { map: ConceptMap }) {
   const { books, terms, width: W, height: H } = map;
@@ -221,9 +222,9 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
                   className="cursor-pointer"
                   onClick={(e) => { e.stopPropagation(); tap(() => setFocus(focus?.kind === "book" && focus.slug === b.slug ? null : { kind: "book", slug: b.slug }))(); }}
                 >
-                  <circle cx={b.x} cy={b.y} r={30} fill={b.color} stroke="var(--surface)" strokeWidth={4} />
+                  <circle cx={b.x} cy={b.y} r={BOOK_R} fill={b.color} stroke="var(--surface)" strokeWidth={4} />
                   <text x={b.x} y={b.y + 5} textAnchor="middle" fontSize={15} fontWeight={800} fill="#fff">{fa(b.terms)}</text>
-                  <text x={b.x} y={b.y < H / 3 ? b.y - 42 : b.y + 52} textAnchor="middle" fontSize={16} fontWeight={800} fill="var(--ink)" stroke="var(--surface)" strokeWidth={5} paintOrder="stroke">
+                  <text x={b.x} y={bookLabelY(b.y, H)} textAnchor="middle" fontSize={16} fontWeight={800} fill="var(--ink)" stroke="var(--surface)" strokeWidth={5} paintOrder="stroke">
                     {b.titleFa}
                   </text>
                 </g>
@@ -253,9 +254,9 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
                     strokeWidth={selected ? 3 : 1.5}
                   />
                   <text
-                    x={t.x - r - 4} y={t.y + 4}
+                    x={labelX(t.x, t.links.length)} y={t.y + 4}
                     direction="rtl"
-                    fontSize={on && lit ? 14 : 12}
+                    fontSize={on && lit ? TERM_FONT + 2 : TERM_FONT}
                     fontWeight={bridge || (on && lit) ? 700 : 400}
                     fill="var(--ink)"
                     stroke="var(--surface)" strokeWidth={4} paintOrder="stroke"

@@ -2,6 +2,7 @@ import "server-only";
 import { getGlossary, type GlossaryTerm } from "./glossary";
 import { getSearchSections, type SearchSection } from "./searchText";
 import { getBooks, fa } from "./books";
+import { bookBoxes, termBox } from "./conceptMapGeometry";
 
 /**
  * The concept map: the glossary terms that tie two or more books together, laid out once at build time.
@@ -113,8 +114,57 @@ function layout(books: MapBook[], terms: MapTerm[]) {
       t.y = Math.min(H - 30, Math.max(30, t.y + fy[i] * s));
     });
   }
+  separateLabels(books, terms);
   for (const t of terms) { t.x = Math.round(t.x); t.y = Math.round(t.y); }
   for (const b of books) { b.x = Math.round(b.x); b.y = Math.round(b.y); }
+}
+
+/**
+ * The forces only keep dots apart; labels are wide and still collide. Push every overlapping pair of
+ * label boxes apart (mostly vertically, the cheap direction for wide labels) and push terms off the books
+ * and their titles, until nothing overlaps or the passes run out.
+ */
+function separateLabels(books: MapBook[], terms: MapTerm[]) {
+  const fixed = books.flatMap((b) => bookBoxes(b.x, b.y, H, b.titleFa));
+  const boxOf = (t: MapTerm) => termBox(t.x, t.y, t.links.length, t.fa);
+  const clamp = (t: MapTerm) => {
+    const b = boxOf(t);
+    if (b.x1 < 8) t.x += 8 - b.x1;
+    if (b.x2 > W - 8) t.x -= b.x2 - (W - 8);
+    t.y = Math.min(H - 14, Math.max(14, t.y));
+  };
+  for (let pass = 0; pass < 800; pass++) {
+    let clashes = 0;
+    for (let i = 0; i < terms.length; i++) {
+      const a = terms[i];
+      for (let j = i + 1; j < terms.length; j++) {
+        const o = terms[j];
+        const p = boxOf(a), q = boxOf(o);
+        const ox = Math.min(p.x2, q.x2) - Math.max(p.x1, q.x1);
+        const oy = Math.min(p.y2, q.y2) - Math.max(p.y1, q.y1);
+        if (ox <= 0 || oy <= 0) continue;
+        clashes++;
+        if (oy <= ox * 1.5) {
+          const d = oy / 2 + 0.5, s = a.y < o.y || (a.y === o.y && i < j) ? -1 : 1;
+          a.y += s * d; o.y -= s * d;
+        } else {
+          const d = ox / 2 + 0.5, s = a.x < o.x ? -1 : 1;
+          a.x += s * d; o.x -= s * d;
+        }
+      }
+      for (const f of fixed) {
+        const p = boxOf(a);
+        const ox = Math.min(p.x2, f.x2) - Math.max(p.x1, f.x1);
+        const oy = Math.min(p.y2, f.y2) - Math.max(p.y1, f.y1);
+        if (ox <= 0 || oy <= 0) continue;
+        clashes++;
+        if (oy <= ox) a.y += (a.y < (f.y1 + f.y2) / 2 ? -1 : 1) * (oy + 0.5);
+        else a.x += (a.x < (f.x1 + f.x2) / 2 ? -1 : 1) * (ox + 0.5);
+      }
+      clamp(a);
+    }
+    if (!clashes) break;
+  }
 }
 
 let cache: Promise<ConceptMap> | null = null;
