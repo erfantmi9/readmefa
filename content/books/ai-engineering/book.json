@@ -26,7 +26,7 @@
     { "n": 5, "file": "ch05", "title": "Prompt Engineering", "titleFa": "مهندسی پرامپت", "summary": "پرامپت سیستمی، in-context learning، بهترین روش‌ها، و حمله‌های prompt injection و دفاع در برابرشان.", "minutes": 16 },
     { "n": 6, "file": "ch06", "title": "RAG and Agents", "titleFa": "RAG و ایجنت‌ها", "summary": "بازیابی مبتنی بر کلمه و embedding، بهینه‌سازی retrieval، ابزارها، برنامه‌ریزی، حافظه و خطاهای ایجنت.", "minutes": 22 },
     { "n": 7, "file": "ch07", "title": "Finetuning", "titleFa": "فاین‌تیون", "summary": "کی فاین‌تیون کنیم و کی RAG، گلوگاه حافظه، PEFT و LoRA، ادغام مدل‌ها و تنظیم‌های عملی.", "minutes": 20 },
-    { "n": 8, "file": "ch08", "title": "Dataset Engineering", "titleFa": "مهندسی داده‌ی آموزش", "summary": "کیفیت، پوشش و کمیت داده؛ برچسب‌گذاری، تولید داده‌ی مصنوعی و پردازش داده.", "minutes": 16 },
+    { "n": 8, "file": "ch08", "title": "Dataset Engineering", "titleFa": "مهندسی داده‌ی آموزش", "summary": "کیفیت، پوشش و کمیت داده؛ برچسب‌گذاری، تولید داده‌ی مصنوعی و پردازش داده.", "minutes": 19 },
     { "n": 9, "file": "ch09", "title": "Inference Optimization", "titleFa": "بهینه‌سازی استنتاج (Inference)", "summary": "گلوگاه‌ها و سنجه‌ها (TTFT، TPOT)، کوانتیزه‌سازی، KV cache، batching و موازی‌سازی.", "minutes": 18 },
     { "n": 10, "file": "ch10", "title": "AI Engineering Architecture and User Feedback", "titleFa": "معماری مهندسی AI و بازخورد کاربر", "summary": "ساختن گام‌به‌گام معماری: context، guardrail، روتر، کش، ایجنت، مانیتورینگ؛ و طراحی جمع‌آوری بازخورد.", "minutes": 16 }
   ]
