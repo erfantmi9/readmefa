@@ -135,6 +135,8 @@ public class ArticleController {
 
 هدف رسیدن به یک عدد دلبخواه نیست؛ هدف ساختن اطمینان به کدی است که به پروداکشن می‌فرستید.
 
+پوشش فقط می‌گوید کدی **اجرا** شده، نه اینکه تست‌ها خطایش را **می‌گیرند**؛ تستی بدون هیچ assert هم پوشش را بالا می‌برد. برای سنجیدن خود تست‌ها، <Term en="Mutation Testing">تست جهش</Term> به کار می‌آید: ابزاری مثل PIT در جاوا کد را عمداً کمی خراب می‌کند (مثلاً `>` را به `>=` تبدیل می‌کند) و می‌سنجد آیا تست‌ها شکست می‌خورند. اگر جهشی زنده بماند، یعنی هیچ تستی آن رفتار را واقعاً بررسی نمی‌کند.
+
 ## نوشتن تست
 
 مثال‌های کتاب با جاوا، JUnit 5 و Mockito هستند، اما مفاهیم به هر زبانی منتقل می‌شوند (pytest در پایتون، Jest یا Vitest در جاوااسکریپت، xUnit در دات‌نت و…).
@@ -236,9 +238,13 @@ class ShippingCalculatorTest {
 وزن صفر، عدد منفی، مقدار خیلی بزرگ، رشته‌ی خالی، لیست خالی. اگر شما پیدایشان نکنید، کاربرانتان پیدا می‌کنند.
 </Callout>
 
+### ساختار یک تست
+
+بیشتر تست‌های خوب سه بخش روشن دارند که به آن <Term en="Arrange-Act-Assert">آماده‌سازی، اجرا، بررسی</Term> (AAA) می‌گویند: اول داده و وابستگی‌ها را آماده کن، بعد عملی را که تست می‌کنی یک بار اجرا کن، و در آخر نتیجه را بررسی کن. همین ایده با نام Given-When-Then هم شناخته می‌شود. وقتی این سه بخش در یک تست قاطی شده‌اند، معمولاً یعنی تست چند چیز را با هم می‌سنجد و باید شکسته شود.
+
 ### Mock کردن
 
-<Term en="Mocking">ماک کردن</Term> یعنی ساختن نسخه‌ی شبیه‌سازی‌شده‌ی یک وابستگی (به آن «بدلکار» هم می‌گویند) تا کد را جدا از بقیه تست کنید. **وابستگی** در تست واحد یعنی هر کلاس دیگری که سیستم تحت تست برای انجام کارش به آن تکیه دارد.
+<Term en="Mocking">ماک کردن</Term> یعنی ساختن نسخه‌ی شبیه‌سازی‌شده‌ی یک وابستگی تا کد را جدا از بقیه تست کنید. نام کلی این نسخه‌های جایگزین <Term en="Test Double">بدل تست</Term> است و چند نوع دارد: **Stub** پاسخ از پیش تعیین‌شده برمی‌گرداند؛ **Mock** علاوه بر آن بررسی می‌کند که با چه پارامترهایی و چند بار صدا زده شده (همان `verify` در مثال‌ها)؛ **Fake** یک پیاده‌سازی سبک ولی واقعی است، مثل دیتابیس درون‌حافظه؛ و **Spy** فراخوانی‌ها را ثبت می‌کند تا بعداً بررسی شوند. **وابستگی** در تست واحد یعنی هر کلاس دیگری که سیستم تحت تست برای انجام کارش به آن تکیه دارد.
 
 فرض کنید `OrderService` به `PaymentGateway` (درگاه پرداخت واقعی) و `OrderRepository` (دیتابیس) وابسته است. اگر هر دو را واقعی استفاده کنید، دیگر تست واحد نمی‌نویسید؛ تست یکپارچگی می‌نویسید. Mock شبیه کلاس اصلی است اما نیست؛ «مثل اردک راه می‌رود و مثل اردک صدا می‌دهد، ولی اردک نیست». هر کاری که برنامه‌اش کنید انجام می‌دهد و بس.
 
@@ -325,24 +331,28 @@ class OrderServiceIntTest {
 
 ```java
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@AutoConfigureMockMvc
 class SignupE2ETest {
-    @Autowired MockMvc mvc;
+    @Autowired TestRestTemplate rest;          // real HTTP calls to the server on the random port
     @Autowired AccountRepository accounts;
 
     @BeforeEach void clean() { accounts.deleteAll(); }
 
     @Test
-    void newVisitorCanSignUp() throws Exception {
-        mvc.perform(post("/api/signup")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"username\":\"sara\",\"email\":\"sara@example.com\"}"))
-           .andExpect(status().isCreated());
+    void newVisitorCanSignUp() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        String body = "{\"username\":\"sara\",\"email\":\"sara@example.com\"}";
 
+        ResponseEntity<String> response =
+            rest.postForEntity("/api/signup", new HttpEntity<>(body, headers), String.class);
+
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
         assertTrue(accounts.findByUsername("sara").isPresent());
     }
 }
 ```
+
+(`MockMvc` هم رایج است، ولی درخواست را بدون شبکه و مستقیم به لایه‌ی وب Spring می‌دهد؛ برای تستی که واقعاً از HTTP و سرور عبور کند، `TestRestTemplate` یا `WebTestClient` لازم است.)
 
 ## جمع‌بندی
 
@@ -371,7 +381,7 @@ class SignupE2ETest {
   { front: "تست واحد", back: "یک جزء را جدا از بقیه تست می‌کند؛ سریع، ارزان، و مثل قراردادی که کد باید رعایت کند." },
   { front: "تست سرتاسری", back: "کل برنامه را مثل کاربر واقعی تست می‌کند؛ اطمینان بالا اما کند، گران و شکننده." },
   { front: "SUT", back: "سیستم تحت تست؛ جزئی که این تست مشخصاً روی آن تمرکز دارد." },
-  { front: "Mock", back: "نسخه‌ی شبیه‌سازی‌شده‌ی یک وابستگی که هر کاری برنامه‌اش کنید انجام می‌دهد؛ برای جدا کردن SUT در تست واحد." },
+  { front: "Stub، Mock، Fake", back: "همه بدل تست‌اند. Stub پاسخ از پیش تعیین‌شده می‌دهد؛ Mock تعامل‌ها را راستی‌آزمایی می‌کند (verify)؛ Fake پیاده‌سازی سبک واقعی است، مثل دیتابیس درون‌حافظه." },
   { front: "پوشش کد", back: "درصد کدی که تست‌ها اجرا می‌کنند؛ ابزار بازخورد برای یافتن نقاط کور، نه هدف نهایی." },
   { front: "اصل تک‌مسئولیتی", back: "هر کلاس فقط یک دلیل برای تغییر؛ سختی تست‌نویسی اغلب نقض آن را لو می‌دهد." },
   { front: "رفع باگ با تست", back: "اول تستی که باگ را بازتولید کند و شکست بخورد، بعد رفع؛ این تست از برگشتن باگ جلوگیری می‌کند." }
