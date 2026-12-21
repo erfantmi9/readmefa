@@ -70,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="flex items-center gap-5">
               <Link href="/review" className="hover:text-ink">مرور امروز</Link>
               <Link href="/glossary" className="hover:text-ink">واژه‌نامه</Link>
+              <Link href="/map" className="hover:text-ink">نقشه‌ی مفهومی</Link>
               <Link href="/playground" className="hover:text-ink">آزمایشگاه دموها ←</Link>
             </div>
           </div>

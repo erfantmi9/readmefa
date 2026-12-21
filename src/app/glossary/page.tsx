@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getGlossary } from "@/lib/glossary";
 import { getBooks, fa } from "@/lib/books";
 import { GlossaryView } from "@/components/GlossaryView";
@@ -20,6 +21,7 @@ export default async function GlossaryPage() {
         <p className="max-w-2xl leading-8 text-muted">
           {fa(terms.length)} اصطلاح فنی از {fa(usedBooks.length)} کتاب، با معادل فارسی و جمله‌ای که هر کدام اولین بار در آن معرفی شده‌اند. روی نام فصل بزن تا به همان بخش بروی.
         </p>
+        <Link href="/map" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">مفهوم‌هایی که کتاب‌ها را به هم وصل می‌کنند، روی نقشه ←</Link>
       </header>
 
       <GlossaryView books={usedBooks.map((b) => ({ slug: b.slug, titleFa: b.titleFa, color: b.color }))} />
