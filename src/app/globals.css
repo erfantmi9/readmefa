@@ -22,7 +22,8 @@
   --bg: #100f0d;
   --surface: #181613;
   --surface-2: #221f1b;
-  --ink: #efe8dc;
+  /* slightly below full brightness: ~13:1 on --bg, easier on the eyes for long reading at night */
+  --ink: #dbd3c6;
   --muted: #a39a8b;
   --line: #2f2b25;
   --soft-pct: 20%;
@@ -638,4 +639,10 @@ body {
 }
 .flip-back {
   transform: rotateY(180deg);
+}
+
+/* Night reading: large solid chart areas glare on a dark page, so dim their fill (lines and labels keep full colour). */
+.dark .recharts-bar-rectangle .recharts-rectangle,
+.dark .recharts-pie-sector path {
+  fill-opacity: 0.72;
 }
