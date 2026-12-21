@@ -14,10 +14,14 @@ import { bookBoxes, termBox } from "./conceptMapGeometry";
  *   link almost everything. Acronyms and CamelCase names match case-sensitively (ReAct is not React), and an
  *   occurrence inside a longer glossary term does not count ("Context" inside "Bounded Context").
  */
-/** One book a term belongs to; f/id/h point at the section where it is introduced or first mentioned, label names that chapter. */
-export type MapLink = { book: string; kind: "intro" | "mention"; f: string; id: string; h: string; label: string; n: number };
+/**
+ * One book a term belongs to; f/id/h point at the section where it is introduced or first mentioned,
+ * label names that chapter, ctx is the sentence that introduces it (intros only).
+ */
+export type MapLink = { book: string; kind: "intro" | "mention"; f: string; id: string; h: string; label: string; ctx: string; n: number };
 export type MapTerm = { key: string; en: string; fa: string; x: number; y: number; links: MapLink[] };
-export type MapBook = { slug: string; titleFa: string; color: string; x: number; y: number; terms: number };
+/** Books come in the site's order, which runs from introductory to deep; reading paths follow it. */
+export type MapBook = { slug: string; titleFa: string; color: string; icon: string; x: number; y: number; terms: number };
 export type ConceptMap = { books: MapBook[]; terms: MapTerm[]; width: number; height: number };
 
 const MIN_MENTIONS = 2;
@@ -50,7 +54,7 @@ function mentions(term: GlossaryTerm, longer: string[], sections: SearchSection[
     if (cur) cur.n += n;
     else found.set(sec.s, { n, first: sec });
   }
-  return [...found].filter(([, v]) => v.n >= MIN_MENTIONS).map(([book, v]): MapLink => ({ book, kind: "mention", f: v.first.f, id: v.first.id, h: v.first.h, label: "", n: v.n }));
+  return [...found].filter(([, v]) => v.n >= MIN_MENTIONS).map(([book, v]): MapLink => ({ book, kind: "mention", f: v.first.f, id: v.first.id, h: v.first.h, label: "", ctx: "", n: v.n }));
 }
 
 /** Deterministic pseudo-random numbers, so every build draws the same map. */
@@ -167,6 +171,10 @@ function separateLabels(books: MapBook[], terms: MapTerm[]) {
   }
 }
 
+/** "۲. ایندکس معکوس" -> "ایندکس معکوس": next to "فصل ۱۳ · " a leading number reorders into "فصل ۲۰۱۳" in RTL. */
+const headingText = (h: string) => h.replace(/^[0-9۰-۹]+\s*[.)\-–:]\s*/, "");
+const shorten = (s: string) => (s.length > 170 ? `${s.slice(0, 165).replace(/\s+\S*$/, "")} …` : s);
+
 let cache: Promise<ConceptMap> | null = null;
 
 export function getConceptMap(): Promise<ConceptMap> {
@@ -182,7 +190,7 @@ async function build(): Promise<ConceptMap> {
     const en = stripAbbr(t.en);
     const longer = names.filter((n) => n !== en && n.length > en.length && n.toLowerCase().includes(en.toLowerCase()));
     const intro = new Map<string, MapLink>();
-    for (const u of t.uses) if (!intro.has(u.s)) intro.set(u.s, { book: u.s, kind: "intro", f: u.f, id: u.id, h: heading.get(`${u.s}|${u.f}|${u.id}`) ?? "", label: "", n: t.uses.filter((x) => x.s === u.s).length });
+    for (const u of t.uses) if (!intro.has(u.s)) intro.set(u.s, { book: u.s, kind: "intro", f: u.f, id: u.id, h: heading.get(`${u.s}|${u.f}|${u.id}`) ?? "", label: "", ctx: shorten(u.ctx), n: t.uses.filter((x) => x.s === u.s).length });
     const links = [...intro.values(), ...mentions(t, longer, sections)];
     if (links.length < 2) continue;
     terms.push({ key: en.toLowerCase(), en: t.en, fa: t.fa[0].text, x: 0, y: 0, links });
@@ -190,9 +198,13 @@ async function build(): Promise<ConceptMap> {
   const used = new Set(terms.flatMap((t) => t.links.map((l) => l.book)));
   const books: MapBook[] = getBooks()
     .filter((b) => used.has(b.slug))
-    .map((b) => ({ slug: b.slug, titleFa: b.titleFa, color: b.color, x: 0, y: 0, terms: terms.filter((t) => t.links.some((l) => l.book === b.slug)).length }));
+    .map((b) => ({ slug: b.slug, titleFa: b.titleFa, color: b.color, icon: b.icon ?? "", x: 0, y: 0, terms: terms.filter((t) => t.links.some((l) => l.book === b.slug)).length }));
   const chapterLabel = new Map(getBooks().flatMap((b) => [[`${b.slug}|overview`, "معرفی کتاب"], ...b.chapters.map((c) => [`${b.slug}|${c.file}`, `فصل ${fa(c.n)}`])] as [string, string][]));
-  for (const t of terms) for (const l of t.links) l.label = chapterLabel.get(`${l.book}|${l.f}`) ?? "";
+  for (const t of terms)
+    for (const l of t.links) {
+      l.label = chapterLabel.get(`${l.book}|${l.f}`) ?? "";
+      l.h = headingText(l.h);
+    }
   layout(books, terms);
   return { books, terms, width: W, height: H };
 }

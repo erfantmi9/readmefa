@@ -14,7 +14,14 @@ const MAX_K = 4;
 const clampK = (k: number) => Math.min(MAX_K, Math.max(MIN_K, k));
 const radius = (t: MapTerm) => termRadius(t.links.length);
 
-export function ConceptMapView({ map }: { map: ConceptMap }) {
+/** How many of the most connected terms stay bold while nothing is selected, as places to start. */
+const STARTERS = 8;
+
+/**
+ * `request` comes from the sections above the map ("show on the map"): each new value focuses that term
+ * and centers it.
+ */
+export function ConceptMapView({ map, request }: { map: ConceptMap; request?: { key: string; n: number } | null }) {
   const { books, terms, width: W, height: H } = map;
   const bookAt = useMemo(() => new Map(books.map((b) => [b.slug, b])), [books]);
   const termAt = useMemo(() => new Map(terms.map((t) => [t.key, t])), [terms]);
@@ -24,6 +31,12 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
   const [hover, setHover] = useState<string | null>(null);
   const [showMentions, setShowMentions] = useState(true);
   const [query, setQuery] = useState("");
+  // the first-visit hint stays until the reader picks something
+  const [touched, setTouched] = useState(false);
+  const starters = useMemo(
+    () => new Set([...terms].sort((a, b) => b.links.length - a.links.length).slice(0, STARTERS).map((t) => t.key)),
+    [terms],
+  );
   const svgRef = useRef<SVGSVGElement>(null);
 
   // what is highlighted: the focused (or hovered) term with its books, or a book with its terms
@@ -125,8 +138,21 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
 
   const centerOn = (x: number, y: number, k = 1.8) => setView({ k, x: W / 2 - x * k, y: H / 2 - y * k });
 
+  // a new request from above: adjust state while rendering (React's pattern for reacting to a prop change)
+  const [seenRequest, setSeenRequest] = useState(request?.n);
+  if (request && request.n !== seenRequest) {
+    setSeenRequest(request.n);
+    const t = termAt.get(request.key);
+    if (t) {
+      setFocus({ kind: "term", key: t.key });
+      setTouched(true);
+      centerOn(t.x, t.y);
+    }
+  }
+
   const pickTerm = (key: string) => {
     setFocus({ kind: "term", key });
+    setTouched(true);
     setQuery("");
     const t = termAt.get(key);
     if (t && view.k < 1.4) centerOn(t.x, t.y);
@@ -138,7 +164,7 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
     return terms.filter((t) => t.en.toLowerCase().includes(q) || t.fa.includes(q)).slice(0, 8);
   }, [query, terms]);
 
-  const dim = (on: boolean) => (lit && !on ? 0.12 : 1);
+  const dim = (on: boolean, key: string) => (lit ? (on ? 1 : 0.12) : starters.has(key) ? 1 : 0.5);
   const focusedTerm = focus?.kind === "term" ? termAt.get(focus.key) : undefined;
   const focusedBook = focus?.kind === "book" ? bookAt.get(focus.slug) : undefined;
 
@@ -180,6 +206,14 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
           </div>
         </div>
 
+        <div className="relative">
+        {!touched && (
+          <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center px-3">
+            <span className="rounded-full border border-line bg-bg/95 px-4 py-2 text-center text-sm shadow-sm">
+              👆 روی یک <b>کتاب</b> (دایره‌ی بزرگ) یا یک <b>مفهوم</b> بزن
+            </span>
+          </div>
+        )}
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
@@ -206,7 +240,7 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
                     stroke={b.color}
                     strokeWidth={(on ? 2.2 : 1) / Math.sqrt(view.k)}
                     strokeDasharray={l.kind === "mention" ? "4 4" : undefined}
-                    opacity={lit ? (on ? 0.9 : 0.04) : l.kind === "intro" ? 0.32 : 0.16}
+                    opacity={lit ? (on ? 0.9 : 0.04) : l.kind === "intro" ? 0.22 : 0.1}
                   />
                 );
               }),
@@ -220,7 +254,7 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
                   key={b.slug}
                   opacity={on ? 1 : 0.35}
                   className="cursor-pointer"
-                  onClick={(e) => { e.stopPropagation(); tap(() => setFocus(focus?.kind === "book" && focus.slug === b.slug ? null : { kind: "book", slug: b.slug }))(); }}
+                  onClick={(e) => { e.stopPropagation(); tap(() => { setTouched(true); setFocus(focus?.kind === "book" && focus.slug === b.slug ? null : { kind: "book", slug: b.slug }); })(); }}
                 >
                   <circle cx={b.x} cy={b.y} r={BOOK_R} fill={b.color} stroke="var(--surface)" strokeWidth={4} />
                   <text x={b.x} y={b.y + 5} textAnchor="middle" fontSize={15} fontWeight={800} fill="#fff">{fa(b.terms)}</text>
@@ -241,11 +275,11 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
               return (
                 <g
                   key={t.key}
-                  opacity={dim(on)}
+                  opacity={dim(on, t.key)}
                   className="cursor-pointer"
                   onPointerEnter={(e) => e.pointerType === "mouse" && setHover(t.key)}
                   onPointerLeave={() => setHover(null)}
-                  onClick={(e) => { e.stopPropagation(); tap(() => setFocus(selected ? null : { kind: "term", key: t.key }))(); }}
+                  onClick={(e) => { e.stopPropagation(); tap(() => { setTouched(true); setFocus(selected ? null : { kind: "term", key: t.key }); })(); }}
                 >
                   <circle
                     cx={t.x} cy={t.y} r={r}
@@ -257,7 +291,7 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
                     x={labelX(t.x, t.links.length)} y={t.y + 4}
                     direction="rtl"
                     fontSize={on && lit ? TERM_FONT + 2 : TERM_FONT}
-                    fontWeight={bridge || (on && lit) ? 700 : 400}
+                    fontWeight={(on && lit) || (!lit && starters.has(t.key)) || bridge ? 700 : 400}
                     fill="var(--ink)"
                     stroke="var(--surface)" strokeWidth={4} paintOrder="stroke"
                   >
@@ -268,6 +302,7 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
             })}
           </g>
         </svg>
+        </div>
         <p className="border-t border-line px-3 py-2 text-xs text-muted">بکش برای جابه‌جایی · Ctrl + چرخ ماوس یا دو انگشت برای زوم</p>
       </div>
 
@@ -296,7 +331,7 @@ export function ConceptMapView({ map }: { map: ConceptMap }) {
             </ul>
           </div>
         ) : (
-          <Legend />
+          <Legend starters={terms.filter((t) => starters.has(t.key))} onPick={pickTerm} />
         )}
       </aside>
     </div>
@@ -357,30 +392,45 @@ function TermPanel({ term, bookAt }: { term: MapTerm; bookAt: Map<string, Concep
   );
 }
 
-function Legend() {
+function Legend({ starters, onPick }: { starters: MapTerm[]; onPick: (key: string) => void }) {
   return (
     <div className="space-y-4 text-sm leading-7">
-      <h2 className="font-extrabold">راهنما</h2>
-      <p className="text-muted">هر دایره‌ی بزرگ یک کتاب است و عددش تعداد مفهوم‌هایی است که با کتاب‌های دیگر شریک است. هر نقطه‌ی کوچک یک مفهوم است که بین کتاب‌هایش قرار گرفته.</p>
-      <ul className="space-y-2">
-        <li className="flex items-center gap-3">
-          <svg width="36" height="10" aria-hidden><line x1="0" y1="5" x2="36" y2="5" stroke="var(--ink)" strokeWidth="2" opacity="0.6" /></svg>
-          کتاب این مفهوم را معرفی می‌کند
-        </li>
-        <li className="flex items-center gap-3">
-          <svg width="36" height="10" aria-hidden><line x1="0" y1="5" x2="36" y2="5" stroke="var(--ink)" strokeWidth="2" strokeDasharray="4 4" opacity="0.6" /></svg>
-          کتاب به آن اشاره می‌کند، بدون معرفی
-        </li>
-        <li className="flex items-center gap-3">
-          <svg width="36" height="14" aria-hidden><circle cx="18" cy="7" r="6" fill="var(--ink)" /></svg>
-          نقطه‌ی تیره: در چند کتاب جداگانه معرفی شده
-        </li>
-        <li className="flex items-center gap-3">
-          <svg width="36" height="14" aria-hidden><circle cx="18" cy="7" r="6" fill="#0284c7" /></svg>
-          نقطه‌ی رنگی: هم‌رنگ کتابی که معرفی‌اش کرده
-        </li>
+      <div>
+        <h2 className="font-extrabold">از اینجا شروع کن</h2>
+        <p className="text-muted">این مفهوم‌ها در بیشترین کتاب‌ها آمده‌اند:</p>
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {starters.map((t) => (
+          <li key={t.key}>
+            <button onClick={() => onPick(t.key)} className="rounded-full border border-line px-3 py-1 hover:border-accent hover:text-accent">
+              {t.fa}
+            </button>
+          </li>
+        ))}
       </ul>
-      <p className="text-muted">نقطه‌ی بزرگ‌تر یعنی مفهوم در کتاب‌های بیشتری آمده.</p>
+      <details className="rounded-xl border border-line p-3">
+        <summary className="cursor-pointer font-bold">این نشانه‌ها یعنی چه؟</summary>
+        <ul className="mt-3 space-y-2 text-muted">
+          <li>دایره‌ی بزرگ یک کتاب است؛ عددش تعداد مفهوم‌هایی است که با کتاب‌های دیگر شریک است.</li>
+          <li className="flex items-center gap-3">
+            <svg width="32" height="10" className="shrink-0" aria-hidden><line x1="0" y1="5" x2="32" y2="5" stroke="var(--ink)" strokeWidth="2" opacity="0.6" /></svg>
+            خط پر: کتاب این مفهوم را معرفی کرده
+          </li>
+          <li className="flex items-center gap-3">
+            <svg width="32" height="10" className="shrink-0" aria-hidden><line x1="0" y1="5" x2="32" y2="5" stroke="var(--ink)" strokeWidth="2" strokeDasharray="4 4" opacity="0.6" /></svg>
+            خط‌چین: کتاب فقط به آن اشاره کرده
+          </li>
+          <li className="flex items-center gap-3">
+            <svg width="32" height="14" className="shrink-0" aria-hidden><circle cx="16" cy="7" r="6" fill="#0284c7" /></svg>
+            نقطه‌ی رنگی: هم‌رنگ کتابی که معرفی‌اش کرده
+          </li>
+          <li className="flex items-center gap-3">
+            <svg width="32" height="14" className="shrink-0" aria-hidden><circle cx="16" cy="7" r="6" fill="var(--ink)" /></svg>
+            نقطه‌ی بی‌رنگ: در چند کتاب جداگانه معرفی شده
+          </li>
+          <li>نقطه‌ی بزرگ‌تر یعنی مفهوم در کتاب‌های بیشتری آمده.</li>
+        </ul>
+      </details>
     </div>
   );
 }
