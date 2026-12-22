@@ -23,14 +23,14 @@ Each phase is incremental and reviewable. Existing features stay: reading page, 
 - No change to URLs.
 - No removal of covers, pending an owner decision (audit §6).
 
-## Phase 2: discovery and learning (items 1–3 done 2026-12-22; reading paths still to define)
+## Phase 2: discovery and learning (done 2026-12-22)
 
 - Add `InferenceLatencyDemo` to AI Engineering ch09, where it fits the TTFT/TPOT section.
 - Explain the suggested reading order on the homepage shelf.
 - Search: add books and glossary terms as result types next to chapter text (reuse `search-index.json` and `glossary.json`).
 - Reading paths, only with explicit prerequisites taken from the books.
 
-## Phase 3: long-term
+## Phase 3: long-term (first pass done 2026-12-22)
 
 - Concept relationships typed as explains, requires or demonstrates, built on the existing concept map data.
 - Structured data, only if it can be accurate.

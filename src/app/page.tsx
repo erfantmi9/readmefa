@@ -2,12 +2,14 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { getBooks, getIndex, fa } from "@/lib/books";
 import { getDemoUses } from "@/lib/demos";
+import { getPaths } from "@/lib/paths";
 import { Book3D } from "@/components/BookCover";
 import { ChapterTicks } from "@/components/Progress";
 import { ContinueReading } from "@/components/ContinueReading";
 import { SearchButton } from "@/components/CommandPalette";
 import { IconArrow, IconBolt, IconBook, IconCards, IconCheck, IconClock, IconLayers, IconPen, IconPuzzle } from "@/components/Icons";
 import { HeroVisual } from "@/components/HeroVisual";
+import { websiteLd, ldJson } from "@/lib/seo";
 
 function SectionHead({ id, kicker, title, children }: { id: string; kicker: string; title: string; children?: ReactNode }) {
   return (
@@ -34,6 +36,7 @@ export default function Home() {
   // every number below is computed from the content, so nothing goes stale
   const ready = index.flatMap((b) => b.chapters.filter((c) => c.ready));
   const hours = Math.round(ready.reduce((s, c) => s + c.minutes, 0) / 60);
+  const paths = getPaths();
   const demos = getDemoUses();
   const demoKinds = new Set(demos.map((d) => d.name)).size;
   // a hand-picked spread across the library (algorithms, data systems, AI); only those really used in a chapter
@@ -43,6 +46,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(websiteLd)} />
       {/* ---------- hero ---------- */}
       <section className="hero-shell" aria-labelledby="hero-title">
         <div className="hero-backdrop" aria-hidden="true" />
@@ -198,6 +202,31 @@ export default function Home() {
           </ul>
         </section>
       )}
+
+      {/* ---------- reading paths ---------- */}
+      <section className="mt-24" aria-labelledby="paths-title">
+        <SectionHead id="paths-title" kicker="مسیرهای مطالعه" title="از کدام فصل‌ها، به چه ترتیبی؟">
+          <Link href="/paths" className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline">
+            همه‌ی مسیرها <IconArrow className="h-3.5 w-3.5" />
+          </Link>
+        </SectionHead>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {paths.map((p, i) => {
+            const count = p.steps.filter((s) => !s.optional).reduce((t, s) => t + s.chapters.length, 0);
+            const books = [...new Set(p.steps.map((s) => s.bookTitle))];
+            return (
+              <li key={p.slug}>
+                <Link href={`/paths#${p.slug}`} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition hover:border-accent/60">
+                  <span className="mb-2 text-xs font-bold text-muted">مسیر {fa(i + 1)}</span>
+                  <h3 className="mb-2 text-lg font-extrabold group-hover:text-accent">{p.titleFa}</h3>
+                  <p className="mb-4 flex-1 text-sm leading-7 text-muted">{p.goal}</p>
+                  <span className="text-xs text-muted">{fa(count)} فصل از {fa(books.length)} کتاب</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       {/* ---------- about, briefly ---------- */}
       <section className="mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-10" aria-labelledby="about-title">

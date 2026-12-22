@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/lab", "/about", "/map", "/glossary"];
+  const pages = ["/", "/paths", "/lab", "/about", "/map", "/glossary"];
   for (const book of getBooks()) {
     pages.push(`/books/${book.slug}`);
     for (const c of book.chapters) if (hasContent(book.slug, c.file)) pages.push(`/books/${book.slug}/${c.file}`);

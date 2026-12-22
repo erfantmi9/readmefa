@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const LINKS: { href: string; label: string; match: (p: string) => boolean }[] = [
+const LINKS: { href: string; label: string; short?: string; match: (p: string) => boolean }[] = [
   { href: "/#books", label: "کتابخانه", match: (p) => p === "/" || p.startsWith("/books") },
+  { href: "/paths", label: "مسیرها", match: (p) => p.startsWith("/paths") },
   { href: "/lab", label: "آزمایشگاه", match: (p) => p.startsWith("/lab") },
   { href: "/glossary", label: "واژه‌نامه", match: (p) => p.startsWith("/glossary") },
-  { href: "/map", label: "نقشه‌ی مفهومی", match: (p) => p.startsWith("/map") },
+  { href: "/map", label: "نقشه‌ی مفهومی", short: "نقشه", match: (p) => p.startsWith("/map") },
   { href: "/about", label: "درباره", match: (p) => p.startsWith("/about") },
 ];
 
@@ -24,11 +25,18 @@ export function SiteNav({ className = "" }: { className?: string }) {
               <Link
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-full px-2.5 py-1.5 text-sm transition sm:px-3 ${
+                className={`block rounded-full px-2 py-1.5 text-sm transition sm:px-3 ${
                   active ? "bg-accent-soft font-bold text-accent" : "text-muted hover:bg-surface-2 hover:text-ink"
                 }`}
               >
-                {l.label}
+                {l.short ? (
+                  <>
+                    <span className="sm:hidden">{l.short}</span>
+                    <span className="hidden sm:inline">{l.label}</span>
+                  </>
+                ) : (
+                  l.label
+                )}
               </Link>
             </li>
           );

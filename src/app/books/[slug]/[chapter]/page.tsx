@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { ChapterConnections } from "@/components/ChapterConnections";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, learningResource, ldJson } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getBook, getBooks, hasContent, fa } from "@/lib/books";
 import { getToc } from "@/lib/toc";
@@ -42,6 +43,12 @@ export default async function ChapterPage({ params }: PageProps<"/books/[slug]/[
 
   return (
     <div style={{ "--accent": book.color } as CSSProperties}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson(
+          learningResource({ name: `${c.titleFa} · ${book.titleFa}`, description: c.summary, path: `/books/${slug}/${chapter}`, book, minutes, partOf: `/books/${slug}` }),
+        )}
+      />
       <ScrollProgress slug={slug} file={chapter} minutes={minutes} />
       {/* keyed by chapter so the sheet closes after navigating to another chapter */}
       <MobileChapterNav
@@ -126,6 +133,8 @@ export default async function ChapterPage({ params }: PageProps<"/books/[slug]/[
           <div className="prose-fa">
             <Content />
           </div>
+
+          <ChapterConnections slug={slug} chapter={chapter} />
 
           <div className="mt-16">
             <MarkRead slug={slug} file={chapter} n={c.n} total={book.chapters.length} />

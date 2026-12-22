@@ -1,5 +1,37 @@
 # Changelog
 
+## Phase 2 (end) and phase 3 (first pass), 2026-12-22
+
+### Reading paths: `/paths` (phase 2, item 4)
+- `content/paths.json` defines three paths: backend and data systems; architecture and system design; AI product engineering.
+- Each path has who it is for, a goal, an optional prerequisite path, and steps. Each step is a book, its chapters, and a sentence on why it comes there. A step can be marked optional (AI Engineering ch07–08).
+- The "why" sentences were checked against the chapters; for example, DDIA ch04 uses the hash index and B-tree from Grokking ch05 and ch08.
+- `src/lib/paths.ts` resolves the paths against the books and **fails the build** if a path names an unknown book or path, or an unwritten chapter.
+- Study time is computed from the chapter minutes, leaving out optional steps.
+- Progress per path is read from the browser's read marks: a new `useAllRead()` in `Progress.tsx` and a new `PathProgress` component. Each chapter row also shows `ReadDot`.
+- "مسیرها" was added to the nav. On phones the map link reads "نقشه" so all 6 links fit at 375px.
+- The homepage has a paths section after the lab teaser. `/paths` is in the sitemap.
+
+### Relationships (phase 3)
+- **Chapter pages:** a new section, "این مفهوم‌ها در کتاب‌های دیگر" (`src/components/ChapterConnections.tsx`), sits before "mark as read".
+  - It lists up to 6 concept-map terms that this chapter introduces or mentions, each with links to the section in the other books where the same idea appears.
+  - It reuses `getConceptMap()`, so there is no second source of relationships; 55 of 75 chapters have such terms.
+- **Book pages:** a new section, "دموهای تعاملی این کتاب", lists each demo with what it teaches and a link to its chapter (`getDemoUses()`).
+
+### Structured data (phase 3)
+- `src/lib/seo.ts` gains `learningResource`, `bookThing`, `websiteLd` and `ldJson`.
+  - Book and chapter pages are `LearningResource` entries in `fa` whose `about` is the `Book` (title, authors, year from `book.json`). Chapters add `timeRequired` and `isPartOf` pointing at the book page.
+  - The homepage is a `WebSite` with no `SearchAction`, because search has no URL endpoint.
+- Nothing claims the site publishes, sells or translates the books. `<` is escaped in the JSON.
+
+### Tested
+- `npm run check`, `tsc`, `lint`, `build`: all pass.
+- JSON-LD parsed from `out/` for home, all 6 book pages and a chapter. Authors split correctly (e.g. "Martin Kleppmann", "Chris Riccomini").
+- **Browser at 375 (dark):**
+  - `/paths`: 3 paths; "مسیرها" active; the nav fits (375/375).
+  - With DDIA ch06 marked read (temporarily; the previous storage was restored), path 1 showed "۱ از ۱۳" and the read mark.
+  - `/books/fse/ch08`: 6 connected terms with links. The duplicate name for terms like ACID was hidden.
+
 ## Phase 2: discovery (2026-12-22)
 
 ### Unused demo placed

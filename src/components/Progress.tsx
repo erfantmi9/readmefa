@@ -42,6 +42,16 @@ export function useReadChapters(slug: string): string[] {
   }
 }
 
+/** Every read chapter, by book: for views that span several books (reading paths). */
+export function useAllRead(): Record<string, string[]> {
+  const raw = useStored(KEY, "{}");
+  try {
+    return JSON.parse(raw) as Record<string, string[]>;
+  } catch {
+    return {};
+  }
+}
+
 export function setRead(slug: string, file: string, read: boolean) {
   const all = readAll();
   const set = new Set(all[slug] ?? []);

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, learningResource, ldJson } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getBook, getBooks, hasContent, totalMinutes, fa } from "@/lib/books";
 import { Book3D, CoverFace } from "@/components/BookCover";
@@ -9,6 +9,7 @@ import { CoverArt } from "@/components/CoverArt";
 import { ChapterTicks } from "@/components/Progress";
 import { BookCTA, ChapterRoute } from "@/components/ChapterRoute";
 import { SaveOffline } from "@/components/pwa/SaveOffline";
+import { getDemoUses } from "@/lib/demos";
 
 // static export: only the pages generated at build time exist
 export const dynamicParams = false;
@@ -33,6 +34,8 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
   const rawParts = book.parts?.length ? book.parts : [{ titleFa: "فصل‌ها", chapters: book.chapters.map((c) => c.n) }];
   const parts = rawParts.map((p) => ({ titleFa: p.titleFa, chapters: p.chapters.map((n) => chapters.find((c) => c.n === n)!).filter(Boolean) }));
 
+  const demos = getDemoUses().filter((d) => d.bookSlug === slug);
+
   const stats: [string, string][] = [
     [fa(book.chapters.length), "فصل"],
     [fa(Math.round(totalMinutes(book) / 60)), "ساعت مطالعه"],
@@ -42,6 +45,10 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
 
   return (
     <div style={{ "--accent": book.color } as CSSProperties}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson(learningResource({ name: book.titleFa, description: book.tagline, path: `/books/${slug}`, book, level: book.level }))}
+      />
       {/* ---------- hero ---------- */}
       <section className="relative overflow-hidden border-b border-line" style={{ background: `color-mix(in oklab, ${book.color} 9%, var(--bg))` }}>
         <div
@@ -100,6 +107,24 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
         </div>
         <ChapterRoute slug={slug} parts={parts} />
       </section>
+
+      {demos.length > 0 && (
+        <section className="mx-auto max-w-3xl px-4 pb-10 sm:px-6" aria-labelledby="book-demos-title">
+          <div className="mb-2 text-sm font-bold text-accent">آزمایشگاه</div>
+          <h2 id="book-demos-title" className="mb-6 text-3xl font-black">دموهای تعاملی این کتاب</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {demos.map((d) => (
+              <li key={`${d.name}-${d.chapter}`}>
+                <Link href={`/books/${slug}/${d.chapter}`} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/60">
+                  <span className="mb-1 font-extrabold group-hover:text-accent">{d.title}</span>
+                  <span className="mb-3 flex-1 text-sm leading-7 text-muted">{d.teaches}</span>
+                  <span className="text-xs text-muted">فصل {fa(d.n)}: {d.chapterTitle}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
