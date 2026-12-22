@@ -1,0 +1,72 @@
+# Changelog
+
+## Phase 1: core experience (2026-12-22)
+
+### Navigation (audit P1-1)
+- **Change:**
+  - New `src/components/SiteNav.tsx`: کتابخانه، آزمایشگاه، واژه‌نامه، نقشه‌ی مفهومی، درباره, with `aria-current` on the active section.
+  - From 1024px it is inline in the header; below that it is a scrollable row under the header.
+  - The row stays outside the sticky header, so the header keeps its 64px height, and the progress bar and glossary letter bar (`top-16`) are unaffected.
+- **Why:** glossary, map and demos were reachable only from the footer.
+- **Files:** `src/app/layout.tsx`, `src/components/SiteNav.tsx`.
+
+### Homepage (audit P1-2, P1-4, P2-7)
+- **Hero:**
+  - The brief's copy: eyebrow, heading «دانش مهندسی نرم‌افزار، به زبان فارسی.», supporting text.
+  - Primary "مشاهده‌ی کتابخانه", secondary "درباره‌ی کتابخانه".
+  - Search moved below the actions, with the placeholder «نام کتاب یا موضوع موردنظرت را جست‌وجو کن…».
+- **Stats:** moved out of the hero into a strip under it. The numbers are books, published chapters, reading hours of published chapters, and demos used in chapters, all computed at build time.
+- **Mobile:** the decorative hero stage (covers and floating cards) is hidden below 640px, because the shelf right below shows the same covers. The shelf now starts about one screen earlier.
+- **Shelf cards:**
+  - chapter count
+  - reading time counted from published chapters only (it used to include unwritten chapters at a default of 10 minutes)
+  - a content status badge: "همه‌ی فصل‌ها منتشر شده" or "در حال نگارش · x از y فصل"
+  - Content status stays separate from the reader's own progress (`ChapterTicks`).
+- **New sections:**
+  - "چرا Readme.fa" with 4 items, each linking to the real feature.
+  - A lab teaser with 4 hand-picked demos linking to their chapters.
+  - A short "not a translation" note linking to `/about`.
+- **Files:** `src/app/page.tsx`, `src/app/globals.css` (hero actions, `.stats-strip`, mobile stage), `src/components/CommandPalette.tsx` (placeholder; truncates instead of wrapping).
+
+### Lab: `/lab` (audit P1-3)
+- **Change:** a new page listing every demo used in a chapter, grouped by book.
+  - Each entry has a title, what it teaches, and links to every chapter that uses it.
+  - **"همین‌جا اجرا کن"** runs it in place with the same props as its chapter.
+  - Demos load only when asked, through the existing `next/dynamic` registry.
+- **How the data stays correct:** `src/lib/demos.ts` scans the chapter MDX at build time, so the list and the count can't drift from the content. Descriptions were checked against each demo's code.
+- **Files:** `src/app/lab/page.tsx`, `src/lib/demos.ts`, `src/components/LabDemo.tsx`.
+- `/playground` is unchanged: still a developer page, excluded in robots.txt, and no longer linked from the footer.
+
+### About: `/about` (audit P1-6)
+- **Content:**
+  - what Readme.fa is
+  - what a chapter contains
+  - what the text is not: not a translation, not affiliated, not a replacement for the book
+  - the shelf with title, author and year from `book.json`
+  - how to use the site
+  - a privacy note (progress stays in the browser; verified: no analytics in the code)
+- **Claims removed:** two claims were taken out because they couldn't be verified: that book numbers are always marked «کتاب می‌گوید» (only 2 of 75 chapters do this), and that chapters are compared with the book's text.
+
+### Book page (audit P1-5, P2-8)
+- The empty edition label is fixed (`??` → `||`); books with `"edition": ""` now show "سال انتشار".
+- The cover now shows on phones (a small `CoverFace` above the title).
+- "→ همه‌ی کتاب‌ها" now goes to `/#books`.
+
+### Accessibility (audit P2-9)
+- A skip link "پرش به محتوای اصلی" is the first Tab stop; `<main id="main">`.
+- One global `:focus-visible` outline in the accent colour for links, buttons and inputs. Inputs that intentionally use `outline-none` are left out, because their container shows focus.
+- The homepage sections have `aria-labelledby` pointing at real heading ids.
+
+### SEO
+- `/lab` and `/about` have `pageMeta` (title, description, canonical, OG) and are in the sitemap.
+
+### Tested
+- `npm run check` (All content OK), `tsc --noEmit`, `npm run lint`, `npm run build`: all pass.
+- **Browser, dev server:**
+  - Homepage at 375 (dark), 768 and 1024. At 768 the header overflowed, so the inline nav was moved to ≥1024.
+  - `/lab` at 375: 20 demos in 4 books; BFS ran inline with its chapter props.
+  - `/books/fse` at 375: cover visible, "سال انتشار" label.
+  - `/about` at 375.
+  - `/books/ddia/ch06` at 1280: header 64px, progress bar at 64px, rails intact, "کتابخانه" active.
+  - Keyboard: the first Tab focuses the skip link with a visible outline.
+- No new console errors. The one error seen came from a half-applied edit during development and is gone.

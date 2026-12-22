@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Vazirmatn, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+import { SiteNav } from "@/components/SiteNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CommandPalette, SearchButton } from "@/components/CommandPalette";
 import { LogoMark } from "@/components/Icons";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <MotionProvider>
+        <a href="#main" className="skip-link">پرش به محتوای اصلی</a>
         <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/75 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Readme.fa، صفحه‌ی اصلی">
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Readme<span className="text-accent">.fa</span>
               </span>
             </Link>
+            <SiteNav className="hidden lg:block" />
             <div className="mr-auto flex items-center gap-2">
               <SearchButton />
               <ReviewBadge />
@@ -66,18 +69,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
         </header>
-        <main className="flex-1">{children}</main>
+        <SiteNav className="nav-scroll border-b border-line/70 px-2 py-2 sm:px-4 lg:hidden" />
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         <footer className="mt-16 border-t border-line">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted sm:px-6">
             <div className="flex items-center gap-2">
               <LogoMark className="h-5 w-5" />
-              خلاصه و توضیح آموزشی به زبان فارسی · برای مطالعه‌ی شخصی
+              توضیح آموزشی فارسی کتاب‌های مهندسی نرم‌افزار · ترجمه نیست
             </div>
             <div className="flex items-center gap-5">
               <Link href="/review" className="hover:text-ink">مرور امروز</Link>
               <Link href="/glossary" className="hover:text-ink">واژه‌نامه</Link>
               <Link href="/map" className="hover:text-ink">نقشه‌ی مفهومی</Link>
-              <Link href="/playground" className="hover:text-ink">آزمایشگاه دموها ←</Link>
+              <Link href="/lab" className="hover:text-ink">آزمایشگاه</Link>
+              <Link href="/about" className="hover:text-ink">درباره</Link>
             </div>
           </div>
         </footer>

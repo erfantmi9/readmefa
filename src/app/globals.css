@@ -200,7 +200,7 @@ body {
 .hero-title {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(2.6rem, 10.5vw, 5.75rem);
+  font-size: clamp(2.3rem, 9.5vw, 4.25rem);
   font-weight: 900;
   line-height: 1.24;
   letter-spacing: 0; /* tracking breaks Persian joins */
@@ -240,13 +240,6 @@ body {
   margin-top: 2rem;
   animation: hero-rise 0.4s 0.15s both;
 }
-.hero-actions > button {
-  flex: 1 1 18rem;
-  max-width: 24rem;
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
-  box-shadow: 0 14px 32px -18px color-mix(in oklab, var(--accent) 70%, transparent);
-}
-.hero-actions > button:hover { border-color: var(--accent); }
 .hero-secondary-action {
   display: inline-flex;
   height: 3.5rem;
@@ -260,31 +253,48 @@ body {
   transition: border-color 0.2s, color 0.2s;
 }
 .hero-secondary-action:hover { border-color: var(--accent); color: var(--accent); }
-.hero-actions > button:focus-visible,
+.hero-primary-action:focus-visible,
 .hero-secondary-action:focus-visible,
 .hero-book-link:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
-.hero-stats {
-  display: flex;
-  margin: 2.5rem 0 0;
-  border-top: 1px solid var(--line);
-  animation: hero-rise 0.4s 0.2s both;
+.hero-primary-action {
+  display: inline-flex;
+  height: 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 14px 32px -18px color-mix(in oklab, var(--accent) 80%, transparent);
+  transition: background 0.2s;
 }
-.hero-stats > div {
+.hero-primary-action:hover { background: color-mix(in oklab, var(--accent) 88%, black); }
+.hero-search { margin-top: 1.25rem; max-width: 32rem; animation: hero-rise 0.4s 0.2s both; }
+
+/* library stats: a quiet strip under the hero, not part of the main message */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 3rem;
+  border-block: 1px solid var(--line);
+}
+.stats-strip > div {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   gap: 0.1rem;
-  padding: 1rem 0 0;
-  padding-inline-end: 1.5rem;
-  margin-inline-end: 1.5rem;
-  border-inline-end: 1px solid var(--line);
+  padding: 1rem 0.25rem;
 }
-.hero-stats > div:last-child { border: 0; margin: 0; padding-inline-end: 0; }
-.hero-stats dd { margin: 0; color: var(--ink); font-size: 1.75rem; font-weight: 900; line-height: 1.3; }
-.hero-stats dt { color: var(--muted); font-size: 0.8rem; }
+.stats-strip dd { margin: 0; color: var(--ink); font-size: 1.6rem; font-weight: 900; line-height: 1.3; }
+.stats-strip dt { color: var(--muted); font-size: 0.8rem; }
+@media (min-width: 640px) {
+  .stats-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats-strip > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 1.5rem; }
+}
 
 /* ---- visual ---- */
 .hero-stage {
@@ -434,15 +444,14 @@ body {
 
 /* small phones: artifacts shrink around the fan */
 @media (max-width: 639px) {
-  .hero-actions > button { max-width: none; flex-basis: 100%; }
-  .hero-secondary-action { flex: 1 1 auto; justify-content: center; }
+  .hero-primary-action, .hero-secondary-action { flex: 1 1 auto; justify-content: center; }
+  /* the shelf right below shows the same covers: skip the decorative stage on phones */
+  .hero-stage { display: none; }
   .hero-artifact { scale: 0.82; }
   .hero-artifact-graph { transform-origin: top left; top: -0.5rem; left: -0.75rem; }
   .hero-artifact-quiz { transform-origin: top right; top: -0.5rem; right: -0.75rem; }
   .hero-artifact-sort { display: none; }
-  .hero-stage { height: 23rem; }
   .hero-artifact-code { transform-origin: bottom right; right: 0; bottom: 0; }
-  .hero-stats > div { padding-inline-end: 1rem; margin-inline-end: 1rem; }
 }
 @media (min-width: 640px) {
   .hero-shell { padding: 3.5rem 0 4.5rem; }
@@ -453,7 +462,7 @@ body {
   .hero-shell { padding: 4.5rem 0 6rem; }
   .hero-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; }
   .hero-stage { height: 34rem; }
-  .hero-title { font-size: clamp(3.25rem, 4.9vw, 4.6rem); }
+  .hero-title { font-size: clamp(3rem, 4.4vw, 4.1rem); }
 }
 @media (min-width: 1280px) {
   .hero-inner { gap: 5rem; }
@@ -461,7 +470,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-kicker, .hero-title, .hero-subtitle, .hero-actions, .hero-stats, .hero-stage,
+  .hero-kicker, .hero-title, .hero-subtitle, .hero-actions, .hero-search, .hero-stage,
   .hero-artifact, .hero-graph-path, .hero-sort-bars span, .hero-code-cursor { animation: none; }
   .hero-graph-path { stroke-dashoffset: 0; }
   .hero-sort-bars span { transform: scaleY(var(--b)); }
@@ -646,3 +655,35 @@ body {
 .dark .recharts-pie-sector path {
   fill-opacity: 0.72;
 }
+
+/* ---------- navigation & focus ---------- */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 60;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 0.75rem; }
+
+.nav-scroll { overflow-x: auto; scrollbar-width: none; }
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+/* one visible focus ring for keyboard users, everywhere */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+input:not(.outline-none):focus-visible,
+textarea:not(.outline-none):focus-visible,
+select:not(.outline-none):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
