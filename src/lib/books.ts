@@ -23,6 +23,8 @@ export type Book = {
   color: string;
   icon?: string;
   tagline: string;
+  /** Why the book sits where it does in the suggested reading order (shown on the homepage shelf). */
+  shelfNote?: string;
   description?: string;
   level?: string;
   /** Public path of the real cover image; filled in automatically from public/covers/<slug>.(webp|jpg|jpeg|png). */
@@ -69,6 +71,8 @@ export type IndexBook = {
   slug: string;
   titleFa: string;
   title: string;
+  author: string;
+  authorFa?: string;
   color: string;
   chapters: { n: number; file: string; titleFa: string; title: string; summary: string; minutes: number; ready: boolean }[];
 };
@@ -78,6 +82,8 @@ export function getIndex(): IndexBook[] {
     slug: b.slug,
     titleFa: b.titleFa,
     title: b.title,
+    author: b.author,
+    authorFa: b.authorFa,
     color: b.color,
     chapters: b.chapters.map((c) => ({
       n: c.n,

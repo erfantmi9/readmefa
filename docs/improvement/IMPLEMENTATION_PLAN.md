@@ -23,7 +23,7 @@ Each phase is incremental and reviewable. Existing features stay: reading page, 
 - No change to URLs.
 - No removal of covers, pending an owner decision (audit §6).
 
-## Phase 2: discovery and learning
+## Phase 2: discovery and learning (items 1–3 done 2026-12-22; reading paths still to define)
 
 - Add `InferenceLatencyDemo` to AI Engineering ch09, where it fits the TTFT/TPOT section.
 - Explain the suggested reading order on the homepage shelf.

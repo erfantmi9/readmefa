@@ -25,7 +25,7 @@ const DEMOS: Record<string, { title: string; teaches: string }> = {
   SeventyPercentDemo: { title: "مسئله‌ی ۷۰ درصد", teaches: "می‌بینی چرا ابزارهای AI سریع ۷۰ درصد راه را می‌روند و ۳۰ درصد آخر هنوز کار مهندس است." },
   SamplingDemo: { title: "نمونه‌برداری توکن", teaches: "دما را تغییر می‌دهی و می‌بینی توزیع احتمال توکن بعدی چطور تیزتر یا پهن‌تر می‌شود." },
   RAGDemo: { title: "بازیابی در RAG", teaches: "پرسش می‌نویسی و مراحل بازیابی، انتخاب top-k و ساخت پرامپت را قدم‌به‌قدم می‌بینی." },
-  InferenceLatencyDemo: { title: "تأخیر استنتاج", teaches: "زمان تا اولین توکن و زمان هر توکن خروجی را تغییر می‌دهی و اثرشان را روی تأخیر کل می‌بینی." },
+  InferenceLatencyDemo: { title: "تأخیر و توان استنتاج", teaches: "طول ورودی و خروجی، TTFT، TPOT و اندازه‌ی batch را عوض می‌کنی و بده‌بستان سرعت هر کاربر و توان کل سرور را می‌بینی." },
 };
 
 export type DemoUse = { name: string; props: Record<string, string>; title: string; teaches: string; book: string; bookSlug: string; chapter: string; chapterTitle: string; n: number };

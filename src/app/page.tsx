@@ -96,7 +96,7 @@ export default function Home() {
             <div className="mb-1 text-sm font-bold text-accent">کتابخانه</div>
             <h2 id="books-title" className="text-2xl font-black sm:text-3xl">روی قفسه</h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-muted">از ساده به عمیق چیده شده: الگوریتم و مهندسی نرم‌افزار، بعد معماری، بعد هوش مصنوعی و سیستم‌های داده.</p>
+          <p className="max-w-md text-sm leading-7 text-muted">ترتیب پیشنهادی، از پایه به عمیق. کنار هر کتاب نوشته چرا آن‌جاست و چه چیزی از کتاب‌های قبلی به کارش می‌آید.</p>
         </div>
         <div className="divide-y divide-line">
           {books.map((b, i) => {
@@ -120,7 +120,13 @@ export default function Home() {
                 <div className="mb-4 mt-1 text-sm text-muted" dir="ltr" style={{ textAlign: "right" }}>
                   {b.title}
                 </div>
-                <p className="mb-5 max-w-2xl text-lg leading-9">{b.tagline}</p>
+                <p className={`max-w-2xl text-lg leading-9 ${b.shelfNote ? "mb-3" : "mb-5"}`}>{b.tagline}</p>
+                {b.shelfNote && (
+                  <p className="mb-5 max-w-2xl border-r-2 border-accent/60 pr-3 text-sm leading-7 text-muted">
+                    <span className="font-bold text-ink">چرا این‌جای قفسه: </span>
+                    {b.shelfNote}
+                  </p>
+                )}
                 <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
                   <span className="flex items-center gap-1.5"><IconPen className="h-4 w-4" />{b.authorFa ?? b.author}</span>
                   <span className="flex items-center gap-1.5"><IconBook className="h-4 w-4" />{fa(chapters.length)} فصل</span>

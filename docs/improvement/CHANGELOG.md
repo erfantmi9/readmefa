@@ -1,5 +1,33 @@
 # Changelog
 
+## Phase 2: discovery (2026-12-22)
+
+### Unused demo placed
+- `InferenceLatencyDemo` now sits in AI Engineering ch09, after the goodput paragraph about the latency and throughput trade-off, with a sentence on what to try.
+- Its lab description was rewritten to match the demo (inputs, outputs, TTFT, TPOT, batch, streaming).
+- The lab and the homepage count went from 20 to 21 by themselves, because the counts are computed from the chapters.
+
+### Books and authors in search
+- `IndexBook` (and so `/search-index.json`) now carries `author` and `authorFa`.
+- The search dialog has a new "کتاب‌ها" group at the top. It matches the Persian or English title or the author (e.g. «Kleppmann») and opens the book page.
+- Group headers are placed by index, so keyboard navigation stays continuous across books, chapters, glossary and text.
+- The palette's placeholder and dialog label mention books and authors.
+- **Files:** `src/lib/books.ts`, `src/components/CommandPalette.tsx`.
+
+### Why each book is where it is
+- A new optional `shelfNote` in `book.json`, written for all 6 books, says why the book sits at that point in the order and what it uses from earlier books.
+- Each note was checked against the written chapters. For example, the DDIA note cites the hash and tree material from Grokking and the distributed styles from FSA ch13–17; FSA ch09 is not written, so it is not cited.
+- The note shows under each book's tagline on the homepage, and the shelf intro was reworded to match.
+- **Files:** `content/books/*/book.json`, `src/lib/books.ts`, `src/app/page.tsx`.
+
+### Tested
+- `npm run check`, `tsc`, `lint`, `build`: all pass. `search-index.json` has 6 author fields.
+- **Browser at 375 (dark):**
+  - «Kleppmann» → DDIA.
+  - «معماری» → book, chapters, glossary and text, in that order; Enter → `/books/fsa-arch`.
+  - The ch09 demo renders and its sliders work.
+  - 6 shelf notes are visible; the stats strip shows 21 demos.
+
 ## Phase 1: core experience (2026-12-22)
 
 ### Navigation (audit P1-1)

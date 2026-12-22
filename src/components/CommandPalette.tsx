@@ -46,7 +46,7 @@ const loadGlossary = () =>
       throw e;
     }));
 
-type Item = { kind: "chapter"; h: Hit } | { kind: "term"; t: GTerm } | { kind: "section"; x: PreparedSection };
+type Item = { kind: "book"; b: IndexBook } | { kind: "chapter"; h: Hit } | { kind: "term"; t: GTerm } | { kind: "section"; x: PreparedSection };
 
 type Hit = { slug: string; book: string; color: string; file: string; n: number; titleFa: string; title: string; summary: string; minutes: number };
 
@@ -100,6 +100,16 @@ export function CommandPalette() {
       .map((x) => x.h);
   }, [q, all]);
 
+  // books: by Persian or English title, or author (the only way to find a book by its author)
+  const bookHits = useMemo(() => {
+    const ws = tokens(q);
+    if (!ws.length) return [];
+    return index.filter((b) => {
+      const hay = norm(`${b.titleFa} ${b.title} ${b.author} ${b.authorFa ?? ""}`);
+      return ws.every((w) => hay.includes(w));
+    }).slice(0, 3);
+  }, [q, index]);
+
   // section search runs on a deferred query so typing stays smooth on the 1,000+ sections
   const dq = useDeferredValue(q);
   const words = useMemo(() => tokens(dq), [dq]);
@@ -116,11 +126,12 @@ export function CommandPalette() {
   }, [q, glossary]);
   const items: Item[] = useMemo(
     () => [
+      ...bookHits.map((b) => ({ kind: "book" as const, b })),
       ...hits.map((h) => ({ kind: "chapter" as const, h })),
       ...termHits.map((t) => ({ kind: "term" as const, t })),
       ...sectionHits.map((x) => ({ kind: "section" as const, x })),
     ],
-    [hits, termHits, sectionHits],
+    [bookHits, hits, termHits, sectionHits],
   );
   const chapterOf = useMemo(() => {
     const m = new Map<string, { book: string; color: string; n: number; titleFa: string }>();
@@ -161,6 +172,7 @@ export function CommandPalette() {
 
   const go = (it: Item) => {
     setOpen(false);
+    if (it.kind === "book") return router.push(`/books/${it.b.slug}`);
     if (it.kind === "chapter") return router.push(`/books/${it.h.slug}/${it.h.file}`);
     if (it.kind === "term") return router.push(`/glossary?q=${encodeURIComponent(it.t.en)}`);
     const { s, f, id } = it.x;
@@ -184,7 +196,7 @@ export function CommandPalette() {
             transition={{ duration: 0.2 }}
             className="w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
             role="dialog"
-            aria-label="جستجو در فصل‌ها"
+            aria-label="جستجو در کتاب‌ها و فصل‌ها"
           >
             <div className="flex items-center gap-3 border-b border-line px-5">
               <IconSearch className="h-5 w-5 text-muted" />
@@ -206,20 +218,45 @@ export function CommandPalette() {
                   } else if (e.key === "Enter" && items[sel]) go(items[sel]);
                   else if (e.key === "Escape") setOpen(false);
                 }}
-                placeholder="در متن همه‌ی فصل‌ها بگرد: «Raft»، «پایگاه داده»، «LoRA»…"
+                placeholder="کتاب، نویسنده، اصطلاح یا هر چیزی در متن فصل‌ها: «Kleppmann»، «Raft»، «پایگاه داده»…"
                 className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
               />
               <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted">Esc</kbd>
             </div>
             <div ref={list} className="max-h-[55vh] overflow-y-auto p-2">
               {!q && <div className="px-3 pt-2 pb-1 text-xs font-bold text-muted">چند فصل برای شروع</div>}
-              {q && hits.length > 0 && <div className="px-3 pt-2 pb-1 text-xs font-bold text-muted">فصل‌ها</div>}
+              {q && bookHits.length > 0 && <div className="px-3 pt-2 pb-1 text-xs font-bold text-muted">کتاب‌ها</div>}
               {items.map((it, i) => {
+                if (it.kind === "book") {
+                  const b = it.b;
+                  const ready = b.chapters.filter((c) => c.ready).length;
+                  return (
+                    <button
+                      key={`b-${b.slug}`}
+                      data-i={i}
+                      onMouseEnter={() => setSel(i)}
+                      onClick={() => go(it)}
+                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition ${i === sel ? "bg-surface-2" : ""}`}
+                    >
+                      <span className="h-11 w-8 shrink-0 rounded-[2px_5px_5px_2px] shadow-sm" style={{ background: b.color }} aria-hidden />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-bold leading-7">{b.titleFa}</span>
+                        <span className="block truncate text-xs text-muted" dir="ltr" style={{ textAlign: "right" }}>
+                          {b.author} · {b.title}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[11px] text-muted">
+                        {ready === b.chapters.length ? `${fa(ready)} فصل` : `${fa(ready)} از ${fa(b.chapters.length)} فصل`}
+                      </span>
+                    </button>
+                  );
+                }
                 if (it.kind === "chapter") {
                   const h = it.h;
                   return (
+                    <Fragment key={`c-${h.slug}-${h.file}`}>
+                    {q && i === bookHits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">فصل‌ها</div>}
                     <button
-                      key={`c-${h.slug}-${h.file}`}
                       data-i={i}
                       onMouseEnter={() => setSel(i)}
                       onClick={() => go(it)}
@@ -240,13 +277,14 @@ export function CommandPalette() {
                         </span>
                       </span>
                     </button>
+                    </Fragment>
                   );
                 }
                 if (it.kind === "term") {
                   const t = it.t;
                   return (
                     <Fragment key={`t-${t.en}`}>
-                      {i === hits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">واژه‌نامه</div>}
+                      {i === bookHits.length + hits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">واژه‌نامه</div>}
                       <button
                         data-i={i}
                         onMouseEnter={() => setSel(i)}
@@ -267,7 +305,7 @@ export function CommandPalette() {
                 const c = chapterOf.get(`${x.s}/${x.f}`);
                 return (
                   <Fragment key={`s-${x.s}-${x.f}-${x.id}`}>
-                    {i === hits.length + termHits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">داخل متن</div>}
+                    {i === bookHits.length + hits.length + termHits.length && <div className="px-3 pt-3 pb-1 text-xs font-bold text-muted">داخل متن</div>}
                     <button
                       data-i={i}
                       onMouseEnter={() => setSel(i)}
