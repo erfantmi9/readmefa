@@ -38,7 +38,7 @@
     { "n": 17, "file": "ch17", "title": "Microservices Architecture", "titleFa": "معماری میکروسرویس", "summary": "bounded context، جداسازی داده، API لایه، کوریوگرافی در برابر ارکستراسیون و تراکنش‌ها و sagaها.", "minutes": 14 },
     { "n": 18, "file": "ch18", "title": "Choosing the Appropriate Architecture Style", "titleFa": "انتخاب سبک معماری مناسب", "summary": "روندها، معیارهای تصمیم و دو مطالعه‌ی موردی یکپارچه و توزیع‌شده.", "minutes": 12 },
     { "n": 19, "file": "ch19", "title": "Architecture Decisions", "titleFa": "تصمیم‌های معماری", "summary": "ضدالگوهای تصمیم‌گیری، تصمیم‌های مهم معماری و نوشتن ADR.", "minutes": 12 },
-    { "n": 20, "file": "ch20", "title": "Analyzing Architecture Risk", "titleFa": "تحلیل ریسک معماری", "summary": "ماتریس ریسک، تهیه‌ی ارزیابی ریسک و risk storming با تیم.", "minutes": 11 },
+    { "n": 20, "file": "ch20", "title": "Analyzing Architecture Risk", "titleFa": "تحلیل ریسک معماری", "summary": "ماتریس ریسک، تهیه‌ی ارزیابی ریسک و risk storming با تیم.", "minutes": 10 },
     { "n": 21, "file": "ch21", "title": "Diagramming and Presenting Architecture", "titleFa": "دیاگرام و ارائه‌ی معماری", "summary": "ابزارها و استانداردهای دیاگرام مثل C4 و UML، و ارائه‌ی مؤثر معماری.", "minutes": 9 },
     { "n": 22, "file": "ch22", "title": "Making Teams Effective", "titleFa": "اثربخش کردن تیم‌ها", "summary": "مرزهای مناسب برای تیم، شخصیت‌های معمار، چک‌لیست‌ها و راهنمایی تیم توسعه.", "minutes": 13 },
     { "n": 23, "file": "ch23", "title": "Negotiation and Leadership Skills", "titleFa": "مذاکره و رهبری", "summary": "مذاکره با ذی‌نفعان، معماران و توسعه‌دهنده‌ها؛ معمار به‌عنوان رهبر و مربی.", "minutes": 11 },
