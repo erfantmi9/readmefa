@@ -7,6 +7,7 @@ import { LogoMark } from "@/components/Icons";
 import { ReviewBadge } from "@/components/review/ReviewBadge";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Pwa } from "@/components/pwa/Pwa";
+import { pageMeta, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const vazir = Vazirmatn({
@@ -21,9 +22,14 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_TITLE = "Readme.fa · کتاب‌های مهندسی نرم‌افزار به فارسی";
+const home = pageMeta({ description: "توضیح فارسی و تعاملی کتاب‌های مهندسی نرم‌افزار، با نمودار، تمرین و مرور فاصله‌دار", path: "/" });
+
 export const metadata: Metadata = {
-  title: { default: "Readme.fa · کتاب‌های مهندسی نرم‌افزار به فارسی", template: "%s · Readme.fa" },
-  description: "توضیح فارسی و تعاملی کتاب‌های مهندسی نرم‌افزار",
+  metadataBase: new URL(SITE_URL),
+  ...home,
+  title: { default: SITE_TITLE, template: "%s · Readme.fa" },
+  openGraph: { ...home.openGraph, title: SITE_TITLE },
   icons: { apple: "/icons/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Readme.fa", statusBarStyle: "default" },
 };

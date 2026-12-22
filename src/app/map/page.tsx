@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getConceptMap } from "@/lib/conceptMap";
 import { fa } from "@/lib/books";
 import { ConceptExplorer } from "@/components/ConceptExplorer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "نقشه‌ی مفهومی",
   description: "مفهوم‌هایی که کتاب‌ها را به هم وصل می‌کنند: هر اصطلاح کجا معرفی شده و کدام کتاب‌های دیگر به آن برمی‌گردند",
-};
+  path: "/map",
+});
 
 export default async function MapPage() {
   const map = await getConceptMap();

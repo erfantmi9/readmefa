@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getBook, getBooks, hasContent, totalMinutes, fa } from "@/lib/books";
 import { Book3D } from "@/components/BookCover";
@@ -19,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/books/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const book = getBook(slug);
-  return { title: book?.titleFa ?? "کتاب", description: book?.tagline };
+  return pageMeta({ title: book?.titleFa ?? "کتاب", description: book?.tagline, path: `/books/${slug}` });
 }
 
 export default async function BookPage({ params }: PageProps<"/books/[slug]">) {

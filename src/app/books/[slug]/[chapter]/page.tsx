@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getBook, getBooks, hasContent, fa } from "@/lib/books";
 import { getToc } from "@/lib/toc";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/books/[slug]/[cha
   const { slug, chapter } = await params;
   const book = getBook(slug);
   const c = book?.chapters.find((x) => x.file === chapter);
-  return { title: c ? `فصل ${fa(c.n)}: ${c.titleFa} · ${book!.titleFa}` : "فصل", description: c?.summary };
+  return pageMeta({ title: c ? `فصل ${fa(c.n)}: ${c.titleFa} · ${book!.titleFa}` : "فصل", description: c?.summary, path: `/books/${slug}/${chapter}` });
 }
 
 export default async function ChapterPage({ params }: PageProps<"/books/[slug]/[chapter]">) {

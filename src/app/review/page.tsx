@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ReviewSession } from "@/components/review/ReviewSession";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "مرور امروز",
   description: "مرور فاصله‌دار فلش‌کارت‌های فصل‌هایی که خوانده‌ای",
-};
+  path: "/review",
+});
 
 export default function ReviewPage() {
   return (

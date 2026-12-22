@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getGlossary } from "@/lib/glossary";
 import { getBooks, fa } from "@/lib/books";
 import { GlossaryView } from "@/components/GlossaryView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "واژه‌نامه",
   description: "اصطلاحات فنی همه‌ی کتاب‌ها، انگلیسی و فارسی، با جمله‌ای که در آن معرفی شده‌اند",
-};
+  path: "/glossary",
+});
 
 export default async function GlossaryPage() {
   // only the counts are rendered here; the list itself is built in the browser from /glossary.json
