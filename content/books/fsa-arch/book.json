@@ -29,7 +29,7 @@
     { "n": 8, "file": "ch08", "title": "Component-Based Thinking", "titleFa": "تفکر مبتنی بر کامپوننت", "summary": "تقسیم‌بندی فنی در برابر دامنه‌ای، پیدا کردن کامپوننت‌ها و انتخاب تعداد کوانتوم‌ها.", "minutes": 12 },
     { "n": 9, "file": "ch09", "title": "Foundations", "titleFa": "پایه‌های سبک‌های معماری", "summary": "الگوهای پایه، big ball of mud، معماری یکپارچه در برابر توزیع‌شده و مغالطه‌های محاسبات توزیع‌شده.", "minutes": 13 },
     { "n": 10, "file": "ch10", "title": "Layered Architecture Style", "titleFa": "سبک معماری لایه‌ای", "summary": "لایه‌های باز و بسته، الگوی architecture sinkhole و امتیاز این سبک در ویژگی‌های کیفی.", "minutes": 11 },
-    { "n": 11, "file": "ch11", "title": "Pipeline Architecture Style", "titleFa": "سبک معماری پایپ‌لاین", "summary": "pipe و filter، انواع فیلترها و جایی که این سبک خوب کار می‌کند.", "minutes": 7 },
+    { "n": 11, "file": "ch11", "title": "Pipeline Architecture Style", "titleFa": "سبک معماری پایپ‌لاین", "summary": "pipe و filter، انواع فیلترها و جایی که این سبک خوب کار می‌کند.", "minutes": 9 },
     { "n": 12, "file": "ch12", "title": "Microkernel Architecture Style", "titleFa": "سبک معماری میکروکرنل", "summary": "هسته و پلاگین‌ها، رجیستری و قراردادها؛ معماری محصولاتی مثل IDE و مرورگر.", "minutes": 9 },
     { "n": 13, "file": "ch13", "title": "Service-Based Architecture Style", "titleFa": "سبک معماری سرویس‌محور", "summary": "چند سرویس دامنه‌ای درشت با دیتابیس مشترک؛ عمل‌گرایانه‌ترین معماری توزیع‌شده.", "minutes": 10 },
     { "n": 14, "file": "ch14", "title": "Event-Driven Architecture Style", "titleFa": "سبک معماری رویدادمحور", "summary": "توپولوژی broker و mediator، پردازش ناهمگام، مدیریت خطا و جلوگیری از گم شدن داده.", "minutes": 16 },
