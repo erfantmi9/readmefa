@@ -25,34 +25,35 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-kicker">
               <span className="hero-kicker-line" aria-hidden="true" />
-              کتاب‌خانه‌ی مهندسی نرم‌افزار
+              کتاب‌های مرجع مهندسی نرم‌افزار، به فارسی
             </p>
             <h1 id="hero-title" className="hero-title">
-              کتاب‌های <span className="hero-title-accent">سنگین،</span>
+              کتاب ۶۰۰ صفحه‌ای انگلیسی؟
               <br />
-              به زبان ساده.
+              <span className="whitespace-nowrap"><span className="hero-title-accent">فصلی ربع ساعت</span>،</span>{" "}
+              <span className="whitespace-nowrap">به فارسی.</span>
             </h1>
             <p className="hero-subtitle">
-              توضیح عمیق و فصل‌به‌فصلِ کتاب‌های جدی مهندسی نرم‌افزار به فارسی؛ با دیاگرام، نمودار و دموهای تعاملی که با آن‌ها بازی می‌کنی، نه فقط می‌خوانی.
+              خلاصه نیست، توضیح است: هر فصل با زبان ساده، نمودار و دموی تعاملی. آخرش هم مرور فاصله‌دار، که نمی‌گذارد فراموش کنی.
             </p>
             <div className="hero-actions">
               <SearchButton wide />
               <Link href="#books" className="hero-secondary-action group">
-                انتخاب کتاب
+                از یک کتاب شروع کن
                 <IconArrow className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
               </Link>
             </div>
             <dl className="hero-stats">
               <div>
-                <dt>کتاب</dt>
+                <dt>کتاب مرجع</dt>
                 <dd>{fa(books.length)}</dd>
               </div>
               <div>
-                <dt>فصل</dt>
+                <dt>فصل آماده</dt>
                 <dd>{fa(chapters)}</dd>
               </div>
               <div>
-                <dt>ساعت مطالعه</dt>
+                <dt>ساعت محتوا</dt>
                 <dd>{fa(hours)}</dd>
               </div>
             </dl>

@@ -322,7 +322,7 @@ export function SearchButton({ wide = false }: { wide?: boolean }) {
       }`}
     >
       <IconSearch className={wide ? "h-5 w-5" : "h-4 w-4"} />
-      <span className={wide ? "flex-1 text-start" : "hidden sm:inline"}>{wide ? "جستجو در همه‌ی فصل‌ها…" : "جستجو"}</span>
+      <span className={wide ? "flex-1 text-start" : "hidden sm:inline"}>{wide ? "دنبال چه مفهومی هستی؟" : "جستجو"}</span>
       <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] sm:inline" dir="ltr">
         Ctrl K
       </kbd>
