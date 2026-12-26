@@ -46,7 +46,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={`${vazir.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-scroll-behavior="smooth" className={`${vazir.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
