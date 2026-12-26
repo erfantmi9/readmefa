@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { Callout, KeyIdea, Analogy, Example, Term, Table } from "@/components/mdx/blocks";
 import { Steps, Compare, Timeline, CardGrid, Flow, Layers } from "@/components/mdx/structure";
+import { BookmarkButton } from "@/components/Bookmarks";
 import { Mermaid } from "@/components/mdx/Mermaid";
 import { Quiz, Flashcards } from "@/components/mdx/review";
 import {
@@ -72,6 +73,12 @@ const components: MDXComponents = {
   SamplingDemo,
   RAGDemo,
   InferenceLatencyDemo,
+  h2: ({ children, ...props }) => (
+    <h2 {...props}>{children}<BookmarkButton id={props.id} /></h2>
+  ),
+  h3: ({ children, ...props }) => (
+    <h3 {...props}>{children}<BookmarkButton id={props.id} /></h3>
+  ),
   table: (props) => (
     <div className="not-prose-wrap my-6 overflow-x-auto">
       <table {...props} />

@@ -20,9 +20,9 @@ function subscribe(cb: () => void) {
     window.removeEventListener("storage", cb);
   };
 }
-const emit = () => listeners.forEach((l) => l());
+export const emit = () => listeners.forEach((l) => l());
 
-function useStored(key: string, fallback: string) {
+export function useStored(key: string, fallback: string) {
   return useSyncExternalStore(subscribe, () => localStorage.getItem(key) ?? fallback, () => fallback);
 }
 
