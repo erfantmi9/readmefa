@@ -29,17 +29,17 @@
     { "n": 7, "file": "ch07", "title": "Different Layer, Different Abstraction", "titleFa": "لایه‌ی متفاوت، انتزاع متفاوت", "summary": "متدهای عبوری، دکوراتورها و متغیرهای عبوری؛ وقتی دو لایه‌ی مجاور یک حرف را می‌زنند.", "minutes": 8 },
     { "n": 8, "file": "ch08", "title": "Pull Complexity Downwards", "titleFa": "پیچیدگی را پایین بکش", "summary": "رابط ساده مهم‌تر از پیاده‌سازی ساده است؛ و مشکل پارامترهای پیکربندی.", "minutes": 6 },
     { "n": 9, "file": "ch09", "title": "Better Together Or Better Apart?", "titleFa": "با هم یا جدا؟", "summary": "چه وقت دو تکه کد را یکی کنیم و چه وقت جدا؛ و معیار درست برای شکستن متدها.", "minutes": 10 },
-    { "n": 10, "file": "ch10", "title": "Define Errors Out Of Existence", "titleFa": "خطاها را از اساس حذف کن", "summary": "چرا exceptionها پیچیدگی می‌سازند، و چهار راه کم کردن جاهایی که باید مدیریتشان کرد.", "minutes": 11 },
+    { "n": 10, "file": "ch10", "title": "Define Errors Out Of Existence", "titleFa": "خطاها را از اساس حذف کن", "summary": "چرا exceptionها پیچیدگی می‌سازند، و چهار راه کم کردن جاهایی که باید مدیریتشان کرد.", "minutes": 10 },
     { "n": 11, "file": "ch11", "title": "Design it Twice", "titleFa": "دو بار طراحی کن", "summary": "برای هر تصمیم مهم، چند گزینه‌ی واقعاً متفاوت را کنار هم بگذار.", "minutes": 6 },
-    { "n": 12, "file": "ch12", "title": "Why Write Comments? The Four Excuses", "titleFa": "چرا کامنت؟ چهار بهانه", "summary": "چهار دلیلی که برنامه‌نویس‌ها برای ننوشتن کامنت می‌آورند و جواب کتاب به هر کدام.", "minutes": 7 },
-    { "n": 13, "file": "ch13", "title": "Comments Should Describe Things that Aren't Obvious from the Code", "titleFa": "کامنت چیزی را بگوید که از کد پیدا نیست", "summary": "کامنت‌های سطح پایین برای دقت و سطح بالا برای شهود؛ مستندسازی رابط در برابر پیاده‌سازی.", "minutes": 12 },
-    { "n": 14, "file": "ch14", "title": "Choosing Names", "titleFa": "انتخاب نام", "summary": "نام خوب دقیق و یکدست است و در ذهن تصویر می‌سازد؛ و باگی که یک نام بد ساخت.", "minutes": 8 },
+    { "n": 12, "file": "ch12", "title": "Why Write Comments? The Four Excuses", "titleFa": "چرا کامنت؟ چهار بهانه", "summary": "چهار دلیلی که برنامه‌نویس‌ها برای ننوشتن کامنت می‌آورند و جواب کتاب به هر کدام.", "minutes": 6 },
+    { "n": 13, "file": "ch13", "title": "Comments Should Describe Things that Aren't Obvious from the Code", "titleFa": "کامنت چیزی را بگوید که از کد پیدا نیست", "summary": "کامنت‌های سطح پایین برای دقت و سطح بالا برای شهود؛ مستندسازی رابط در برابر پیاده‌سازی.", "minutes": 9 },
+    { "n": 14, "file": "ch14", "title": "Choosing Names", "titleFa": "انتخاب نام", "summary": "نام خوب دقیق و یکدست است و در ذهن تصویر می‌سازد؛ و باگی که یک نام بد ساخت.", "minutes": 6 },
     { "n": 15, "file": "ch15", "title": "Write The Comments First", "titleFa": "اول کامنت را بنویس", "summary": "کامنت به‌عنوان ابزار طراحی، نه کاری برای بعد از کدنویسی.", "minutes": 6 },
-    { "n": 16, "file": "ch16", "title": "Modifying Existing Code", "titleFa": "تغییر کد موجود", "summary": "استراتژیک ماندن هنگام تغییر، و به‌روز نگه داشتن کامنت‌ها.", "minutes": 7 },
+    { "n": 16, "file": "ch16", "title": "Modifying Existing Code", "titleFa": "تغییر کد موجود", "summary": "استراتژیک ماندن هنگام تغییر، و به‌روز نگه داشتن کامنت‌ها.", "minutes": 6 },
     { "n": 17, "file": "ch17", "title": "Consistency", "titleFa": "یکدستی", "summary": "یکدستی بار شناختی را کم می‌کند؛ چطور در تیم حفظش کنیم.", "minutes": 6 },
-    { "n": 18, "file": "ch18", "title": "Code Should be Obvious", "titleFa": "کد باید واضح باشد", "summary": "چه چیزهایی کد را واضح‌تر و چه چیزهایی مبهم‌تر می‌کنند.", "minutes": 8 },
-    { "n": 19, "file": "ch19", "title": "Software Trends", "titleFa": "روندهای نرم‌افزار", "summary": "وراثت، اجایل، تست واحد، TDD، الگوهای طراحی و getter/setter از زاویه‌ی پیچیدگی.", "minutes": 8 },
-    { "n": 20, "file": "ch20", "title": "Designing for Performance", "titleFa": "طراحی برای کارایی", "summary": "اول اندازه بگیر، بعد حول مسیر بحرانی طراحی کن؛ مثال بافرهای RAMCloud.", "minutes": 9 },
-    { "n": 21, "file": "ch21", "title": "Conclusion", "titleFa": "جمع‌بندی", "summary": "سرمایه‌گذاری روی طراحی چه چیزی پس می‌دهد؛ و فهرست مهم‌ترین اصول و نشانه‌های خطر.", "minutes": 6 }
+    { "n": 18, "file": "ch18", "title": "Code Should be Obvious", "titleFa": "کد باید واضح باشد", "summary": "چه چیزهایی کد را واضح‌تر و چه چیزهایی مبهم‌تر می‌کنند.", "minutes": 6 },
+    { "n": 19, "file": "ch19", "title": "Software Trends", "titleFa": "روندهای نرم‌افزار", "summary": "وراثت، اجایل، تست واحد، TDD، الگوهای طراحی و getter/setter از زاویه‌ی پیچیدگی.", "minutes": 7 },
+    { "n": 20, "file": "ch20", "title": "Designing for Performance", "titleFa": "طراحی برای کارایی", "summary": "اول اندازه بگیر، بعد حول مسیر بحرانی طراحی کن؛ مثال بافرهای RAMCloud.", "minutes": 7 },
+    { "n": 21, "file": "ch21", "title": "Conclusion", "titleFa": "جمع‌بندی", "summary": "سرمایه‌گذاری روی طراحی چه چیزی پس می‌دهد؛ و فهرست مهم‌ترین اصول و نشانه‌های خطر.", "minutes": 5 }
   ]
 }
