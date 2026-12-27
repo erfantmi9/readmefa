@@ -46,6 +46,9 @@ export const IconPen = (p: P) => (
 export const IconTarget = (p: P) => (
   <svg {...base(p)}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></svg>
 );
+export const IconBookmark = (p: P) => (
+  <svg {...base(p)}><path d="M6.5 4h11v16L12 16l-5.5 4V4z" /></svg>
+);
 export const IconCards = (p: P) => (
   <svg {...base(p)}><rect x="3" y="7" width="13" height="13" rx="2.5" /><path d="M8 4h10.5A2.5 2.5 0 0 1 21 6.5V17" /></svg>
 );

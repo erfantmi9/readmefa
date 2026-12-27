@@ -345,7 +345,7 @@ function Backup() {
     <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line p-4 text-sm">
       <div className="flex-1">
         <div className="font-bold">پشتیبان‌گیری</div>
-        <div className="text-muted">پیشرفت خواندن و مرور فقط در این مرورگر است. برای انتقال به دستگاه دیگر یا جلوگیری از پاک شدن، خروجی بگیر.</div>
+        <div className="text-muted">پیشرفت خواندن، نشانک‌ها و مرور فقط در این مرورگر است. برای انتقال به دستگاه دیگر یا جلوگیری از پاک شدن، خروجی بگیر.</div>
         {msg && <div className="mt-1 font-bold text-accent">{msg}</div>}
       </div>
       <button onClick={download} className="rounded-xl border border-line bg-surface px-4 py-2 font-bold hover:bg-surface-2">⬇ خروجی</button>

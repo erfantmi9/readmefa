@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { fa } from "@/lib/fa";
-import { useReadChapters } from "./Progress";
+import { isPartway, usePositions, useReadChapters } from "./Progress";
 import { IconArrow, IconCheck, IconClock } from "./Icons";
 
 type Ch = { n: number; file: string; titleFa: string; title: string; summary: string; minutes: number; ready: boolean };
@@ -18,12 +18,14 @@ function useNext(slug: string, chapters: Ch[]) {
 export function BookCTA({ slug, chapters }: { slug: string; chapters: Ch[] }) {
   const { next, started } = useNext(slug, chapters);
   const target = next ?? chapters[0];
+  const pos = usePositions()[`${slug}/${target.file}`];
+  const hash = next && isPartway(pos) && pos.id ? `#${pos.id}` : "";
   return (
     <Link
-      href={`/books/${slug}/${target.file}`}
+      href={`/books/${slug}/${target.file}${hash}`}
       className="group inline-flex items-center gap-3 rounded-full bg-accent py-2 pr-6 pl-2 font-bold text-white shadow-xl shadow-accent/25 transition hover:shadow-accent/40"
     >
-      <span>{!started ? "شروع از فصل ۱" : next ? `ادامه از فصل ${fa(next.n)}` : "دوباره از اول"}</span>
+      <span>{!started && !hash ? "شروع از فصل ۱" : next ? `ادامه از فصل ${fa(next.n)}` : "دوباره از اول"}</span>
       <span className="grid h-10 w-10 place-items-center rounded-full bg-white/20 transition group-hover:-translate-x-1">
         <IconArrow className="h-5 w-5" />
       </span>

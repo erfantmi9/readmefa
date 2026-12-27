@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import { getBook, getBooks, hasContent, fa } from "@/lib/books";
 import { getToc } from "@/lib/toc";
 import { MarkRead, ReadDot, ScrollProgress } from "@/components/Progress";
+import { BookmarkScope } from "@/components/Bookmarks";
 import { TocNav } from "@/components/TocNav";
 import { MobileChapterNav } from "@/components/MobileChapterNav";
 import { CoverFace } from "@/components/BookCover";
@@ -49,7 +50,7 @@ export default async function ChapterPage({ params }: PageProps<"/books/[slug]/[
           learningResource({ name: `${c.titleFa} · ${book.titleFa}`, description: c.summary, path: `/books/${slug}/${chapter}`, book, minutes, partOf: `/books/${slug}` }),
         )}
       />
-      <ScrollProgress slug={slug} file={chapter} minutes={minutes} />
+      <ScrollProgress key={`${slug}/${chapter}`} slug={slug} file={chapter} minutes={minutes} />
       {/* keyed by chapter so the sheet closes after navigating to another chapter */}
       <MobileChapterNav
         key={chapter}
@@ -131,7 +132,9 @@ export default async function ChapterPage({ params }: PageProps<"/books/[slug]/[
 
         <article className="min-w-0">
           <div className="prose-fa">
-            <Content />
+            <BookmarkScope chapter={`${slug}/${chapter}`}>
+              <Content />
+            </BookmarkScope>
           </div>
 
           <ChapterConnections slug={slug} chapter={chapter} />

@@ -5,6 +5,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CommandPalette, SearchButton } from "@/components/CommandPalette";
 import { LogoMark } from "@/components/Icons";
+import { BookmarksLink } from "@/components/Bookmarks";
 import { ReviewBadge } from "@/components/review/ReviewBadge";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Pwa } from "@/components/pwa/Pwa";
@@ -46,7 +47,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={`${vazir.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-scroll-behavior="smooth" className={`${vazir.variable} ${mono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteNav className="hidden lg:block" />
             <div className="mr-auto flex items-center gap-2">
               <SearchButton />
+              <BookmarksLink />
               <ReviewBadge />
               <ThemeToggle />
             </div>
@@ -77,8 +79,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <LogoMark className="h-5 w-5" />
               توضیح آموزشی فارسی کتاب‌های مهندسی نرم‌افزار · ترجمه نیست
             </div>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/review" className="hover:text-ink">مرور امروز</Link>
+              <Link href="/bookmarks" className="hover:text-ink">نشانک‌ها</Link>
               <Link href="/glossary" className="hover:text-ink">واژه‌نامه</Link>
               <Link href="/map" className="hover:text-ink">نقشه‌ی مفهومی</Link>
               <Link href="/lab" className="hover:text-ink">آزمایشگاه</Link>
