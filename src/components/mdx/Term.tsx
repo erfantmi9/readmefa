@@ -98,7 +98,7 @@ export function Term({ en, children }: { en: string; children: ReactNode }) {
       >
         {children}
       </span>
-      <span className="mx-1 whitespace-nowrap font-mono text-[0.7em] font-normal text-muted" dir="ltr">
+      <span className="mx-1 inline-block max-w-full font-mono text-[0.7em] font-normal text-muted" dir="ltr">
         ({en})
       </span>
       <AnimatePresence>
