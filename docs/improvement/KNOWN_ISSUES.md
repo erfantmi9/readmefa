@@ -12,4 +12,4 @@
 - **Cross-book connections:** these come from the existing concept map, which links glossary terms by their English name. A few links come from a passing mention (e.g. "Cache" in Grokking ch02 about memory), so they are related, not equivalent. 20 of 75 chapters have no such terms and show no section.
 - **Mobile nav:** below 1024px it takes a second row (about 45px) under the header. It scrolls away with the page, unlike the sticky header.
 - **A Philosophy of Software Design (`aposd`):** all 21 chapters are written. It is based on the first edition (2018), and has no cover file on purpose: it uses the generated cover.
-- **Building Microservices (`microservices`):** chapters 1–13 (Parts I and II) are written; 14–16 (Part III) are listed as "coming soon". It is based on the second edition (2021) and, like `aposd`, uses the generated cover.
+- **Building Microservices (`microservices`):** all 16 chapters are written. It is based on the second edition (2021) and, like `aposd`, uses the generated cover.

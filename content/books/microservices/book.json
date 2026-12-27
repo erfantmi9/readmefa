@@ -32,8 +32,8 @@
     { "n": 11, "file": "ch11", "title": "Security", "titleFa": "امنیت", "summary": "کمترین دسترسی، دفاع لایه‌ای، مدیریت رازها، اعتماد ضمنی در برابر اعتماد صفر، و JWT.", "minutes": 9 },
     { "n": 12, "file": "ch12", "title": "Resiliency", "titleFa": "تاب‌آوری", "summary": "تایم‌اوت، تلاش دوباره، دیواره، قطع‌کن مدار، idempotency، قضیه‌ی CAP و مهندسی آشوب.", "minutes": 9 },
     { "n": 13, "file": "ch13", "title": "Scaling", "titleFa": "مقیاس‌پذیری", "summary": "چهار محور مقیاس، ترکیبشان، و کش: کجا، چطور باطل شود و چه خطری دارد.", "minutes": 9 },
-    { "n": 14, "file": "ch14", "title": "User Interfaces", "titleFa": "رابط کاربری", "summary": "مالکیت فرانت‌اند، میکروفرانت‌اند، تجزیه‌ی صفحه‌ای و ویجتی، BFF و GraphQL.", "minutes": 11 },
-    { "n": 15, "file": "ch15", "title": "Organizational Structures", "titleFa": "ساختار سازمانی", "summary": "قانون کانوی، مالکیت قوی و جمعی، تیم‌های توانمندساز، پلتفرم و سرویس‌های مشترک.", "minutes": 11 },
+    { "n": 14, "file": "ch14", "title": "User Interfaces", "titleFa": "رابط کاربری", "summary": "مالکیت فرانت‌اند، میکروفرانت‌اند، تجزیه‌ی صفحه‌ای و ویجتی، BFF و GraphQL.", "minutes": 10 },
+    { "n": 15, "file": "ch15", "title": "Organizational Structures", "titleFa": "ساختار سازمانی", "summary": "قانون کانوی، مالکیت قوی و جمعی، تیم‌های توانمندساز، پلتفرم و سرویس‌های مشترک.", "minutes": 10 },
     { "n": 16, "file": "ch16", "title": "The Evolutionary Architect", "titleFa": "معمار تکاملی", "summary": "معمار به‌عنوان شهرساز، اصول و روش‌ها، جاده‌ی هموار و بدهی فنی.", "minutes": 9 }
   ]
 }
