@@ -1,0 +1,38 @@
+{
+  "slug": "hard-parts",
+  "title": "Software Architecture: The Hard Parts",
+  "subtitle": "Modern Trade-Off Analyses for Distributed Architectures",
+  "titleFa": "معماری نرم‌افزار: بخش‌های سخت",
+  "author": "Neal Ford, Mark Richards, Pramod Sadalage & Zhamak Dehghani",
+  "authorFa": "نیل فورد، مارک ریچاردز، پرامود سادالاگه و ژامک دهقانی",
+  "year": 2021,
+  "edition": "",
+  "color": "#a16207",
+  "icon": "🪵",
+  "tagline": "وقتی جواب درستی وجود ندارد: چطور سیستم را بشکنیم، دوباره وصلش کنیم و بده‌بستان‌ها را بسنجیم",
+  "shelfNote": "ادامه‌ی مبانی معماری و میکروسرویس: این‌جا سراغ تصمیم‌هایی می‌روید که در آن کتاب‌ها جواب ساده نداشتند.",
+  "description": "کتابی درباره‌ی تصمیم‌هایی که هیچ «بهترین روشی» ندارند. بخش اول نشان می‌دهد یک سیستم را چطور بشکنیم: جفت‌شدگی، ماژولاریتی، جدا کردن کد و داده، و اندازه‌ی سرویس. بخش دوم تکه‌ها را دوباره وصل می‌کند: استفاده‌ی مجدد، مالکیت داده، گردش‌کار، ساگا، قرارداد و داده‌ی تحلیلی. همه‌ی این‌ها با داستان نجات یک سیستم واقعی‌نما پیش می‌رود.",
+  "level": "پیشرفته",
+  "parts": [
+    { "titleFa": "شروع", "chapters": [1] },
+    { "titleFa": "بخش اول: از هم باز کردن", "chapters": [2, 3, 4, 5, 6, 7] },
+    { "titleFa": "بخش دوم: دوباره کنار هم گذاشتن", "chapters": [8, 9, 10, 11, 12, 13, 14, 15] }
+  ],
+  "chapters": [
+    { "n": 1, "file": "ch01", "title": "What Happens When There Are No \"Best Practices\"?", "titleFa": "وقتی «بهترین روش» وجود ندارد", "summary": "کم‌ضررترین ترکیب بده‌بستان‌ها، نقش داده، ADR، تابع برازندگی و آشنایی با Sysops Squad.", "minutes": 8 },
+    { "n": 2, "file": "ch02", "title": "Discerning Coupling in Software Architecture", "titleFa": "تشخیص جفت‌شدگی در معماری", "summary": "کوانتوم معماری، جفت‌شدگی ایستا و پویا، و سه نیروی ارتباط، سازگاری و هماهنگی.", "minutes": 7 },
+    { "n": 3, "file": "ch03", "title": "Architectural Modularity", "titleFa": "ماژولاریتی معماری", "summary": "کِی شکستن سیستم می‌ارزد؟ پنج دلیل فنی، و ساختن توجیهی که کسب‌وکار بپذیرد.", "minutes": 7 },
+    { "n": 4, "file": "ch04", "title": "Architectural Decomposition", "titleFa": "شکستن معماری", "summary": "آیا این کد اصلاً شکستنی است؟ سنجه‌های ساختار، تجزیه‌ی کامپوننتی و انشعاب تاکتیکی.", "minutes": 7 },
+    { "n": 5, "file": "ch05", "title": "Component-Based Decomposition Patterns", "titleFa": "الگوهای تجزیه‌ی کامپوننتی", "summary": "شش الگو برای رسیدن قدم‌به‌قدم از کد مونولیت به سرویس‌های دامنه.", "minutes": 10 },
+    { "n": 6, "file": "ch06", "title": "Pulling Apart Operational Data", "titleFa": "جدا کردن داده‌ی عملیاتی", "summary": "کِی دیتابیس را بشکنیم و کِی نه، پنج قدم جدا کردن، و انتخاب نوع دیتابیس.", "minutes": 10 },
+    { "n": 7, "file": "ch07", "title": "Service Granularity", "titleFa": "اندازه‌ی سرویس", "summary": "نیروهایی که سرویس را کوچک می‌کنند و نیروهایی که دوباره به هم می‌چسبانند.", "minutes": 10 },
+    { "n": 8, "file": "ch08", "title": "Reuse Patterns", "titleFa": "الگوهای استفاده‌ی مجدد", "summary": "کپی کردن کد، کتابخانه‌ی مشترک، سرویس مشترک، sidecar و service mesh.", "minutes": 9 },
+    { "n": 9, "file": "ch09", "title": "Data Ownership and Distributed Transactions", "titleFa": "مالکیت داده و تراکنش توزیع‌شده", "summary": "هر جدول مال کدام سرویس است، و سه الگو برای سازگاری نهایی.", "minutes": 10 },
+    { "n": 10, "file": "ch10", "title": "Distributed Data Access", "titleFa": "دسترسی به داده‌ی سرویس دیگر", "summary": "چهار راه خواندن داده‌ای که صاحبش نیستید.", "minutes": 8 },
+    { "n": 11, "file": "ch11", "title": "Managing Distributed Workflows", "titleFa": "مدیریت گردش‌کار توزیع‌شده", "summary": "ارکستراسیون یا کوریوگرافی، و این‌که حالت گردش‌کار کجا بماند.", "minutes": 9 },
+    { "n": 12, "file": "ch12", "title": "Transactional Sagas", "titleFa": "ساگاهای تراکنشی", "summary": "هشت الگوی ساگا از ترکیب ارتباط، سازگاری و هماهنگی، و ماشین حالت.", "minutes": 11 },
+    { "n": 13, "file": "ch13", "title": "Contracts", "titleFa": "قراردادها", "summary": "قرارداد سخت‌گیر یا آسان‌گیر، و فرستادن داده‌ی بیشتر از نیاز: کِی دردسر است و کِی به کار می‌آید.", "minutes": 8 },
+    { "n": 14, "file": "ch14", "title": "Managing Analytical Data", "titleFa": "مدیریت داده‌ی تحلیلی", "summary": "انبار داده، دریاچه‌ی داده و Data Mesh.", "minutes": 9 },
+    { "n": 15, "file": "ch15", "title": "Build Your Own Trade-Off Analysis", "titleFa": "تحلیل بده‌بستان خودتان", "summary": "روش سه‌مرحله‌ای کتاب برای تصمیم‌های خودتان، و تله‌های رایج.", "minutes": 8 }
+  ]
+}
