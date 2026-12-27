@@ -35,7 +35,7 @@ export type Book = {
 
 const ROOT = join(process.cwd(), "content", "books");
 
-const ORDER = ["grokking", "fse", "aposd", "fsa-arch", "vibe-coding", "ai-engineering", "ddia"];
+const ORDER = ["grokking", "fse", "aposd", "fsa-arch", "microservices", "vibe-coding", "ai-engineering", "ddia"];
 
 export function getBooks(): Book[] {
   return readdirSync(ROOT)
