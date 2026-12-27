@@ -26,7 +26,8 @@ function rng(seed: string) {
 const W = 300;
 const H = 400;
 
-function LogMotif({ r }: { r: () => number }) {
+function LogMotif({ seed }: { seed: string }) {
+  const r = rng(seed); // created per render, so rendering twice gives the same art
   // rows of segments: an append-only log / SSTables
   const rows = [];
   for (let y = 46, i = 0; y < 250; y += 13, i++) {
@@ -45,7 +46,8 @@ function LogMotif({ r }: { r: () => number }) {
   return <g>{rows}</g>;
 }
 
-function OrbitsMotif({ r }: { r: () => number }) {
+function OrbitsMotif({ seed }: { seed: string }) {
+  const r = rng(seed); // created per render, so rendering twice gives the same art
   const cx = W * 0.62;
   const cy = H * 0.34;
   const rings = [];
@@ -67,7 +69,8 @@ function OrbitsMotif({ r }: { r: () => number }) {
   );
 }
 
-function WavesMotif({ r }: { r: () => number }) {
+function WavesMotif({ seed }: { seed: string }) {
+  const r = rng(seed); // created per render, so rendering twice gives the same art
   const lines = [];
   const phase = r() * 6;
   for (let i = 0; i < 16; i++) {
@@ -82,7 +85,8 @@ function WavesMotif({ r }: { r: () => number }) {
   return <g>{lines}</g>;
 }
 
-function GridMotif({ r }: { r: () => number }) {
+function GridMotif({ seed }: { seed: string }) {
+  const r = rng(seed); // created per render, so rendering twice gives the same art
   const cells = [];
   for (let y = 40; y < 260; y += 22)
     for (let x = 22; x < W - 22; x += 22) {
@@ -93,8 +97,8 @@ function GridMotif({ r }: { r: () => number }) {
 }
 
 export function CoverArt({ slug, color, className }: { slug: string; color: string; className?: string }) {
-  const r = rng(slug);
-  const motif = MOTIF_BY_SLUG[slug] ?? (["log", "orbits", "waves", "grid"] as Motif[])[Math.floor(r() * 4)];
+  const pick = rng(slug)();
+  const motif = MOTIF_BY_SLUG[slug] ?? (["log", "orbits", "waves", "grid"] as Motif[])[Math.floor(pick * 4)];
   const id = `cv-${slug}`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className={className} aria-hidden>
@@ -110,10 +114,10 @@ export function CoverArt({ slug, color, className }: { slug: string; color: stri
       </defs>
       <rect width={W} height={H} fill={`url(#${id}-bg)`} />
       <rect width={W} height={H} fill={`url(#${id}-glow)`} />
-      {motif === "log" && <LogMotif r={r} />}
-      {motif === "orbits" && <OrbitsMotif r={r} />}
-      {motif === "waves" && <WavesMotif r={r} />}
-      {motif === "grid" && <GridMotif r={r} />}
+      {motif === "log" && <LogMotif seed={slug} />}
+      {motif === "orbits" && <OrbitsMotif seed={slug} />}
+      {motif === "waves" && <WavesMotif seed={slug} />}
+      {motif === "grid" && <GridMotif seed={slug} />}
     </svg>
   );
 }

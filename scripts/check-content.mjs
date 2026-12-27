@@ -40,7 +40,7 @@ const validators = {
   Layers: (p) => (isArr(p.items) && p.items.every((i) => isStr(i.title))) || "items need title",
   BarChart: (p) => (isArr(p.data) && isArr(p.series) && p.series.every((s) => p.data.some((d) => typeof d[s.key] === "number"))) ||
     "data[] and series[] with numeric keys required",
-  LineChart: (p) => (isArr(p.data) && isArr(p.series) && isStr(p.xKey ?? "x")) || "data[], series[] required",
+  LineChart: (p) => (isArr(p.data) && isArr(p.series) && p.data.every((d) => (p.xKey ?? "x") in d)) || 'data[], series[] required, and every point needs the xKey field (default "x")',
   PieChart: (p) => (isArr(p.data) && p.data.every((d) => isStr(d.name) && typeof d.value === "number")) || "data needs {name,value}",
   RadarChart: (p) => (isArr(p.data) && isArr(p.series) && p.data.every((d) => isStr(d.axis))) || "data needs axis, series[]",
   Quiz: (p) =>
