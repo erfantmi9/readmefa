@@ -11,5 +11,5 @@
 - **Reading paths are suggestions:** they are built from the written chapters only. The architecture path skips FSA ch23–24, which aren't written, and by choice ch11 (pipeline, a niche style), ch20 (risk analysis), ch21 (diagramming and presenting) and ch22 (making teams effective), to keep the path's length reasonable; once they are, `content/paths.json` should add them (the build fails if a path points at an unwritten chapter, so nothing breaks in the meantime). There are no category filters: with 8 books they would be near-empty.
 - **Cross-book connections:** these come from the existing concept map, which links glossary terms by their English name. A few links come from a passing mention (e.g. "Cache" in Grokking ch02 about memory), so they are related, not equivalent. 20 of 75 chapters have no such terms and show no section.
 - **Mobile nav:** below 1024px it takes a second row (about 45px) under the header. It scrolls away with the page, unlike the sticky header.
-- **A Philosophy of Software Design (`aposd`):** all 21 chapters are written. It is based on the first edition (2018), and has no cover file on purpose: it uses the generated cover.
-- **Building Microservices (`microservices`):** all 16 chapters are written. It is based on the second edition (2021) and, like `aposd`, uses the generated cover.
+- **A Philosophy of Software Design (`aposd`):** all 21 chapters are written. It is based on the first edition (2018).
+- **Building Microservices (`microservices`):** all 16 chapters are written. It is based on the second edition (2021).
