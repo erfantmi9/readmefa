@@ -13,4 +13,4 @@
 - **Mobile nav:** below 1024px it takes a second row (about 45px) under the header. It scrolls away with the page, unlike the sticky header.
 - **A Philosophy of Software Design (`aposd`):** all 21 chapters are written. It is based on the first edition (2018).
 - **Building Microservices (`microservices`):** all 16 chapters are written. It is based on the second edition (2021).
-- **Software Architecture: The Hard Parts (`hard-parts`):** the overview and chapters 1–13 are written; 14–15 are listed as "coming soon".
+- **Software Architecture: The Hard Parts (`hard-parts`):** all 15 chapters are written. It is based on the first edition (2021).
