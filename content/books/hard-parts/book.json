@@ -29,8 +29,8 @@
     { "n": 8, "file": "ch08", "title": "Reuse Patterns", "titleFa": "الگوهای استفاده‌ی مجدد", "summary": "کپی کردن کد، کتابخانه‌ی مشترک، سرویس مشترک، sidecar و service mesh.", "minutes": 9 },
     { "n": 9, "file": "ch09", "title": "Data Ownership and Distributed Transactions", "titleFa": "مالکیت داده و تراکنش توزیع‌شده", "summary": "هر جدول مال کدام سرویس است، و سه الگو برای سازگاری نهایی.", "minutes": 9 },
     { "n": 10, "file": "ch10", "title": "Distributed Data Access", "titleFa": "دسترسی به داده‌ی سرویس دیگر", "summary": "چهار راه خواندن داده‌ای که صاحبش نیستید.", "minutes": 8 },
-    { "n": 11, "file": "ch11", "title": "Managing Distributed Workflows", "titleFa": "مدیریت گردش‌کار توزیع‌شده", "summary": "ارکستراسیون یا کوریوگرافی، و این‌که حالت گردش‌کار کجا بماند.", "minutes": 9 },
-    { "n": 12, "file": "ch12", "title": "Transactional Sagas", "titleFa": "ساگاهای تراکنشی", "summary": "هشت الگوی ساگا از ترکیب ارتباط، سازگاری و هماهنگی، و ماشین حالت.", "minutes": 11 },
+    { "n": 11, "file": "ch11", "title": "Managing Distributed Workflows", "titleFa": "مدیریت گردش‌کار توزیع‌شده", "summary": "ارکستراسیون یا کوریوگرافی، و این‌که حالت گردش‌کار کجا بماند.", "minutes": 8 },
+    { "n": 12, "file": "ch12", "title": "Transactional Sagas", "titleFa": "ساگاهای تراکنشی", "summary": "هشت الگوی ساگا از ترکیب ارتباط، سازگاری و هماهنگی، و ماشین حالت.", "minutes": 9 },
     { "n": 13, "file": "ch13", "title": "Contracts", "titleFa": "قراردادها", "summary": "قرارداد سخت‌گیر یا آسان‌گیر، و فرستادن داده‌ی بیشتر از نیاز: کِی دردسر است و کِی به کار می‌آید.", "minutes": 8 },
     { "n": 14, "file": "ch14", "title": "Managing Analytical Data", "titleFa": "مدیریت داده‌ی تحلیلی", "summary": "انبار داده، دریاچه‌ی داده و Data Mesh.", "minutes": 9 },
     { "n": 15, "file": "ch15", "title": "Build Your Own Trade-Off Analysis", "titleFa": "تحلیل بده‌بستان خودتان", "summary": "روش سه‌مرحله‌ای کتاب برای تصمیم‌های خودتان، و تله‌های رایج.", "minutes": 8 }
