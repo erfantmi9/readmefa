@@ -23,7 +23,7 @@
     { "n": 2, "file": "ch02", "title": "How to Model Microservices", "titleFa": "مرز سرویس را کجا بکشیم؟", "summary": "پنهان‌سازی اطلاعات، انسجام، چهار نوع جفت‌شدگی و طراحی دامنه‌محور به اندازه‌ی لازم.", "minutes": 10 },
     { "n": 3, "file": "ch03", "title": "Splitting the Monolith", "titleFa": "شکستن مونولیت", "summary": "هدف روشن، مهاجرت تدریجی، انتخاب اولین سرویس، الگوی انجیر خفه‌کن و دردسرهای جدا کردن دیتابیس.", "minutes": 9 },
     { "n": 4, "file": "ch04", "title": "Microservice Communication Styles", "titleFa": "سبک‌های ارتباط بین سرویس‌ها", "summary": "همگام یا ناهمگام، درخواست و پاسخ یا رویداد، داده‌ی مشترک، و این‌که داخل رویداد چه بگذاریم.", "minutes": 11 },
-    { "n": 5, "file": "ch05", "title": "Implementing Microservice Communication", "titleFa": "پیاده‌سازی ارتباط سرویس‌ها", "summary": "RPC، REST، GraphQL و کارگزار پیام؛ تغییر بدون شکستن مصرف‌کننده؛ API gateway و service mesh.", "minutes": 11 },
+    { "n": 5, "file": "ch05", "title": "Implementing Microservice Communication", "titleFa": "پیاده‌سازی ارتباط سرویس‌ها", "summary": "RPC، REST، GraphQL و کارگزار پیام؛ تغییر بدون شکستن مصرف‌کننده؛ API gateway و مش سرویس.", "minutes": 11 },
     { "n": 6, "file": "ch06", "title": "Workflow", "titleFa": "گردش‌کار و ساگا", "summary": "چرا تراکنش توزیع‌شده نه، ساگا چطور کار می‌کند، و ارکستراسیون در برابر کوریوگرافی.", "minutes": 8 },
     { "n": 7, "file": "ch07", "title": "Build", "titleFa": "بیلد و مخزن کد", "summary": "یکپارچه‌سازی مداوم واقعی، پایپ‌لاین، و انتخاب بین چند مخزن و مونوریپو.", "minutes": 7 },
     { "n": 8, "file": "ch08", "title": "Deployment", "titleFa": "استقرار", "summary": "از ماشین فیزیکی تا کانتینر، Kubernetes و FaaS؛ و جدا کردن استقرار از انتشار.", "minutes": 9 },
